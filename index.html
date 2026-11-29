@@ -3,23 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ECO-TRACE LMS — Kenali Lingkungan, Amati Perubahan, Komunikasikan Solusi</title>
+  <title>ECO-TRACE — Kenali Lingkungan, Amati Perubahan, Komunikasikan Solusi</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Nunito & Plus Jakarta Sans (Ramah & Modern untuk Siswa SMP) -->
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans (Ramah & Ceria untuk Siswa SMP) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- SheetJS (XLSX) untuk Ekspor Laporan Excel Asli -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-
-  <!-- Canvas Confetti untuk Efek Perayaan Lucu -->
+  <!-- Canvas Confetti untuk Efek Perayaan Ramah Siswa -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
   <script>
@@ -27,7 +24,7 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['Nunito', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif'],
             sans: ['Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
@@ -62,7 +59,7 @@
             'float': 'float 4s ease-in-out infinite',
             'float-slow': 'float 6s ease-in-out infinite',
             'wiggle': 'wiggle 2.5s ease-in-out infinite',
-            'spin-slow': 'spin 24s linear infinite',
+            'spin-slow': 'spin 28s linear infinite',
             'bounce-soft': 'bounceSoft 2s infinite',
           },
           keyframes: {
@@ -76,7 +73,7 @@
             },
             bounceSoft: {
               '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-5px)' },
+              '50%': { transform: 'translateY(-6px)' },
             }
           }
         }
@@ -89,17 +86,16 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #f0fdf4;
       background-image:
-        radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
-        radial-gradient(at 85% 10%, rgba(14, 165, 233, 0.14) 0px, transparent 50%),
-        radial-gradient(at 50% 90%, rgba(250, 204, 21, 0.10) 0px, transparent 50%);
+        radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.13) 0px, transparent 50%),
+        radial-gradient(at 85% 10%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(250, 204, 21, 0.11) 0px, transparent 50%);
       overflow-x: hidden;
     }
 
     h1, h2, h3, h4, .font-display {
-      font-family: 'Nunito', sans-serif;
+      font-family: 'Fredoka', sans-serif;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -115,12 +111,29 @@
       background: #10b981;
     }
 
+    .eco-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(209, 250, 229, 0.95);
+      box-shadow: 0 10px 30px -10px rgba(6, 78, 59, 0.08);
+    }
+
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 rgba(6, 78, 59, 0.25);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(6, 78, 59, 0.25);
+    }
+
     /* Puzzle Tile Styling */
     .puzzle-tile {
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
       cursor: grab;
       user-select: none;
       touch-action: manipulation;
+      background-repeat: no-repeat;
     }
     .puzzle-tile:active {
       cursor: grabbing;
@@ -134,47 +147,7 @@
     }
     .puzzle-tile.drag-over {
       outline: 3px dashed #0ea5e9;
-      background-color: rgba(14, 165, 233, 0.15);
-    }
-
-    /* Bubble & Card Depth */
-    .eco-card {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border: 2px solid rgba(209, 250, 229, 0.9);
-      box-shadow: 0 10px 30px -10px rgba(6, 78, 59, 0.08);
-    }
-
-    .btn-3d {
-      transition: all 0.15s ease;
-      box-shadow: 0 4px 0 rgba(6, 78, 59, 0.25);
-    }
-    .btn-3d:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 rgba(6, 78, 59, 0.25);
-    }
-
-    /* Print / PDF Report Styling */
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #printable-report, #printable-report * {
-        visibility: visible;
-      }
-      #printable-report {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: white !important;
-        padding: 20px !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
-      .no-print {
-        display: none !important;
-      }
+      filter: brightness(1.08);
     }
   </style>
 </head>
@@ -183,88 +156,79 @@
   <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- ==================== CUSTOM MODAL (NO ALERT/CONFIRM) ==================== -->
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
   <div id="custom-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-eco-200 transform transition-all scale-95 opacity-0" id="custom-modal-box">
+    <div id="custom-modal-box" class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-eco-200 transform transition-all scale-95 opacity-0">
       <div class="flex items-center gap-3 mb-3">
-        <div id="modal-icon" class="w-12 h-12 rounded-2xl bg-eco-100 text-eco-600 flex items-center justify-center text-2xl">
+        <div class="w-12 h-12 rounded-2xl bg-eco-100 text-eco-600 flex items-center justify-center text-2xl">
           <i class="fa-solid fa-leaf"></i>
         </div>
         <div>
-          <h3 id="modal-title" class="font-display font-extrabold text-xl text-slate-800">Konfirmasi</h3>
-          <p id="modal-subtitle" class="text-xs text-slate-500">ECO-TRACE Assistant</p>
+          <h3 id="modal-title" class="font-display font-bold text-xl text-slate-800">Konfirmasi</h3>
+          <p class="text-xs text-slate-500">Sahabat Belajar ECO-TRACE</p>
         </div>
       </div>
       <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
-      <div id="modal-input-wrapper" class="hidden mb-5">
-        <input type="password" id="modal-input" placeholder="Masukkan kata sandi..." class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-eco-500 focus:outline-none text-sm font-semibold" />
-        <p id="modal-input-hint" class="text-xs text-slate-400 mt-1.5"></p>
-      </div>
       <div class="flex justify-end gap-2.5" id="modal-actions"></div>
     </div>
   </div>
 
-  <!-- ==================== VIEW 1: LANDING & IDENTITAS SISWA ==================== -->
+  <!-- ==================== VIEW 1: HALAMAN UTAMA & IDENTITAS SISWA ==================== -->
   <div id="view-landing" class="min-h-screen flex flex-col justify-between">
-    <!-- Top Navbar Landing -->
+    <!-- Header Ringkas -->
     <header class="w-full px-4 sm:px-8 py-4 flex items-center justify-between max-w-7xl mx-auto">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-eco-500 to-skytech-500 text-white flex items-center justify-center shadow-lg shadow-eco-500/30">
           <i class="fa-solid fa-earth-asia text-xl animate-spin-slow"></i>
         </div>
         <div>
-          <span class="font-display font-black text-xl tracking-tight text-eco-800">ECO-TRACE</span>
-          <span class="block text-[11px] font-bold text-skytech-600 uppercase tracking-wider">IPA SMP Fase D • Edu-Kit Digital</span>
+          <span class="font-display font-bold text-2xl tracking-tight text-eco-800">ECO-TRACE</span>
+          <span class="block text-[11px] font-bold text-skytech-600 uppercase tracking-wider">IPA SMP Fase D • Media Edu-Kit Digital</span>
         </div>
       </div>
 
-      <button onclick="openTeacherLoginModal()" class="btn-3d bg-white hover:bg-skytech-50 text-skytech-700 border-2 border-skytech-200 px-4 py-2.5 rounded-2xl font-display font-extrabold text-sm flex items-center gap-2">
-        <i class="fa-solid fa-chalkboard-user text-skytech-500"></i>
-        <span>Portal Guru</span>
-      </button>
+      <div class="hidden sm:flex items-center gap-2 bg-white/90 border border-eco-200 px-4 py-2 rounded-full text-xs font-bold text-eco-800 shadow-sm">
+        <i class="fa-solid fa-seedling text-eco-500"></i>
+        <span>Tema: Pemanasan Global</span>
+      </div>
     </header>
 
     <!-- Main Hero Section -->
-    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-6 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <!-- Left: Ilustrasi Bumi Ceria & Tagline -->
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-4 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left: Ilustrasi Bumi & Tagline -->
       <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 bg-eco-100 border border-eco-300 text-eco-800 px-4 py-1.5 rounded-full text-xs font-extrabold mb-4 shadow-sm">
+        <div class="inline-flex items-center gap-2 bg-eco-100 border border-eco-300 text-eco-800 px-4 py-1.5 rounded-full text-xs font-bold mb-4 shadow-sm">
           <span class="w-2 h-2 rounded-full bg-eco-500 animate-ping"></span>
-          <span>Media Pembelajaran Interaktif • Pemanasan Global</span>
+          <span>Ruang Belajar Interaktif Siswa SMP</span>
         </div>
 
-        <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-slate-900 leading-tight mb-3">
-          Jelajahi Bumi bersama <span class="text-transparent bg-clip-text bg-gradient-to-r from-eco-600 via-teal-500 to-skytech-600">ECO-TRACE!</span>
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-slate-900 leading-tight mb-3">
+          ECO-TRACE
         </h1>
 
-        <p class="font-display font-bold text-lg sm:text-xl text-eco-700 bg-eco-50/90 border-l-4 border-eco-500 px-4 py-2.5 rounded-r-2xl mb-6 shadow-sm">
+        <p class="font-display font-semibold text-lg sm:text-2xl text-eco-700 bg-eco-50/95 border-l-4 border-eco-500 px-4 py-2.5 rounded-r-2xl mb-5 shadow-sm">
           "Kenali Lingkungan, Amati Perubahan, Komunikasikan Solusi."
         </p>
 
-        <p class="text-slate-600 text-sm sm:text-base max-w-xl mb-8 leading-relaxed">
-          Halo Sobat Bumi! Siap jadi detektif lingkungan? Di sini kamu bisa belajar IPA seru, menyusun <strong>Puzzle Digital Edu-Kit Eco-Trace</strong>, mengumpulkan poin XP, dan merancang solusi nyata untuk menjaga Bumi kita!
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mb-7 leading-relaxed">
+          Halo Detektif Bumi! Yuk jelajahi fenomena Pemanasan Global lewat simulasi seru, susun langsung <strong>4 Puzzle Digital Edu-Kit Eco-Trace</strong>, dan temukan solusi nyata untuk menjaga Bumi kita tetap sehat!
         </p>
 
-        <!-- Ilustrasi SVG Bumi Animasi Lucu + Maskot -->
+        <!-- Ilustrasi SVG Bumi Animasi Lucu -->
         <div class="relative w-full max-w-md mx-auto lg:mx-0">
-          <div class="bg-gradient-to-b from-skytech-100/80 to-eco-100/80 rounded-[2.5rem] p-6 border-2 border-white shadow-xl relative overflow-hidden">
-            <!-- Awan bergerak -->
+          <div class="bg-gradient-to-b from-skytech-100/90 to-eco-100/90 rounded-[2.5rem] p-5 border-2 border-white shadow-xl relative overflow-hidden">
             <div class="absolute top-5 left-6 text-white/90 text-3xl animate-float-slow"><i class="fa-solid fa-cloud"></i></div>
             <div class="absolute top-10 right-8 text-white/80 text-2xl animate-float"><i class="fa-solid fa-cloud"></i></div>
-            <!-- Matahari -->
             <div class="absolute top-4 right-5 w-12 h-12 rounded-full bg-sun-400 shadow-lg shadow-sun-400/50 flex items-center justify-center animate-pulse">
               <i class="fa-solid fa-sun text-yellow-700 text-xl"></i>
             </div>
 
-            <!-- SVG Bumi Lucu dengan Wajah Tersenyum & Daun Tumbuh -->
             <svg viewBox="0 0 320 230" class="w-full h-auto animate-float drop-shadow-md">
-              <!-- Orbit Ring -->
               <ellipse cx="160" cy="125" rx="135" ry="42" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.65" />
-              <!-- Satelit / Daun Mengorbit -->
               <circle cx="32" cy="118" r="10" fill="#facc15" />
               <path d="M285 112 Q298 100 302 115 Q290 124 285 112Z" fill="#10b981" />
 
-              <!-- Tunas Pohon di Atas Kepala Bumi -->
+              <!-- Tunas Daun di Atas Bumi -->
               <path d="M160 46 Q160 24 160 20" stroke="#059669" stroke-width="5" stroke-linecap="round" />
               <path d="M160 28 Q140 12 135 28 Q148 36 160 28Z" fill="#34d399" />
               <path d="M160 24 Q182 8 186 25 Q172 34 160 24Z" fill="#10b981" />
@@ -272,27 +236,24 @@
               <!-- Bola Bumi -->
               <circle cx="160" cy="122" r="76" fill="url(#earthOcean)" stroke="#ffffff" stroke-width="4" />
 
-              <!-- Benua Hijau Lucu -->
+              <!-- Benua Hijau -->
               <path d="M112 85 Q132 72 148 92 Q155 110 135 118 Q115 122 106 104 Z" fill="#34d399" />
               <path d="M175 74 Q205 78 214 102 Q208 124 185 118 Q170 105 175 74 Z" fill="#10b981" />
               <path d="M126 142 Q155 136 172 156 Q165 178 138 176 Q118 166 126 142 Z" fill="#34d399" />
 
-              <!-- Wajah Bumi Kawaii -->
-              <!-- Mata -->
+              <!-- Wajah Bumi Ramah -->
               <circle cx="138" cy="118" r="6.5" fill="#1e293b" />
               <circle cx="140" cy="116" r="2.2" fill="#ffffff" />
               <circle cx="182" cy="118" r="6.5" fill="#1e293b" />
               <circle cx="184" cy="116" r="2.2" fill="#ffffff" />
-              <!-- Pipi Merona -->
               <ellipse cx="126" cy="128" rx="7" ry="4" fill="#fb7185" opacity="0.65" />
               <ellipse cx="194" cy="128" rx="7" ry="4" fill="#fb7185" opacity="0.65" />
-              <!-- Mulut Tersenyum -->
               <path d="M149 128 Q160 140 171 128" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
 
-              <!-- Badge Edu-Kit di Bawah -->
-              <rect x="85" y="192" width="150" height="28" rx="14" fill="#065f46" />
-              <text x="160" y="210" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-weight="800" font-size="12">
-                🌱 EDU-KIT ECO-TRACE
+              <!-- Badge -->
+              <rect x="82" y="192" width="156" height="28" rx="14" fill="#065f46" />
+              <text x="160" y="210" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="600" font-size="12">
+                🌍 EDU-KIT ECO-TRACE
               </text>
 
               <defs>
@@ -311,11 +272,11 @@
         <div class="eco-card rounded-[2rem] p-6 sm:p-8 shadow-2xl border-2 border-eco-200 relative">
           <div class="flex items-center gap-3 mb-5">
             <div class="w-12 h-12 rounded-2xl bg-eco-500 text-white flex items-center justify-center text-2xl shadow-md shadow-eco-500/30 animate-wiggle">
-              <i class="fa-solid fa-id-card-clip"></i>
+              <i class="fa-solid fa-id-badge"></i>
             </div>
             <div>
-              <h2 class="font-display font-black text-2xl text-slate-800">Kartu Detektif Bumi</h2>
-              <p class="text-xs text-slate-500 font-medium">Isi identitasmu dulu sebelum memulai petualangan!</p>
+              <h2 class="font-display font-bold text-2xl text-slate-800">Identitas Detektif Bumi</h2>
+              <p class="text-xs text-slate-500 font-medium">Lengkapi datamu dulu sebelum masuk ke ruang belajar!</p>
             </div>
           </div>
 
@@ -324,7 +285,7 @@
               <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">
                 <i class="fa-solid fa-user text-eco-600 mr-1"></i> Nama Lengkap Siswa
               </label>
-              <input type="text" id="input-nama" required placeholder="Contoh: Raka Pratama"
+              <input type="text" id="input-nama" required placeholder="Ketik nama lengkapmu..."
                 class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-eco-500 focus:outline-none text-sm font-semibold transition" />
             </div>
 
@@ -333,14 +294,15 @@
                 <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">
                   <i class="fa-solid fa-users-rectangle text-skytech-600 mr-1"></i> Kelas
                 </label>
-                <input type="text" id="input-kelas" required placeholder="Contoh: VII-A / 8B / IX-C"
-                  class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-eco-500 focus:outline-none text-sm font-semibold transition uppercase" />
+                <!-- Input teks bebas agar siswa dapat mengetik kelasnya sendiri -->
+                <input type="text" id="input-kelas" required placeholder="Contoh: VII-A / 8B"
+                  class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-eco-500 focus:outline-none text-sm font-semibold transition" />
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">
                   <i class="fa-solid fa-hashtag text-amber-500 mr-1"></i> Nomor Absen
                 </label>
-                <input type="number" id="input-absen" min="1" max="50" required placeholder="Contoh: 14"
+                <input type="number" id="input-absen" min="1" max="60" required placeholder="Contoh: 12"
                   class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-eco-500 focus:outline-none text-sm font-semibold transition" />
               </div>
             </div>
@@ -349,25 +311,25 @@
               <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">
                 <i class="fa-solid fa-school text-eco-600 mr-1"></i> Asal Sekolah
               </label>
-              <input type="text" id="input-sekolah" required placeholder="Contoh: SMP Negeri 1 Kepanjen"
+              <input type="text" id="input-sekolah" required placeholder="Ketik nama SMP asalmu..."
                 class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-eco-500 focus:outline-none text-sm font-semibold transition" />
             </div>
 
             <div class="pt-2">
-              <button type="submit" class="btn-3d w-full bg-gradient-to-r from-eco-500 to-teal-500 hover:from-eco-600 hover:to-teal-600 text-white font-display font-black text-base py-3.5 px-6 rounded-2xl shadow-lg shadow-eco-500/30 flex items-center justify-center gap-2">
-                <span>Mulai Petualangan Belajar</span>
+              <button type="submit" class="btn-3d w-full bg-gradient-to-r from-eco-500 to-teal-500 hover:from-eco-600 hover:to-teal-600 text-white font-display font-bold text-lg py-3.5 px-6 rounded-2xl shadow-lg shadow-eco-500/30 flex items-center justify-center gap-2">
+                <span>Mulai Belajar Sekarang!</span>
                 <i class="fa-solid fa-rocket"></i>
               </button>
             </div>
           </form>
 
-          <!-- Quick Resume / Demo Account Helper -->
+          <!-- Lanjutkan Sesi Sebelumnya -->
           <div id="returning-student-banner" class="hidden mt-4 p-3.5 rounded-2xl bg-skytech-50 border border-skytech-200 flex items-center justify-between gap-2">
             <div class="text-xs">
-              <p class="font-bold text-skytech-900">Sesi sebelumnya ditemukan!</p>
+              <p class="font-bold text-skytech-900">Sesi belajarmu masih tersimpan:</p>
               <p id="returning-student-name" class="text-skytech-700 font-semibold"></p>
             </div>
-            <button onclick="resumePreviousStudent()" class="px-3 py-1.5 rounded-xl bg-skytech-600 text-white text-xs font-extrabold hover:bg-skytech-700 transition shrink-0">
+            <button type="button" onclick="resumePreviousStudent()" class="px-3.5 py-2 rounded-xl bg-skytech-600 text-white text-xs font-extrabold hover:bg-skytech-700 transition shrink-0">
               Lanjutkan <i class="fa-solid fa-arrow-right ml-1"></i>
             </button>
           </div>
@@ -375,56 +337,54 @@
       </div>
     </main>
 
-    <!-- Footer Landing -->
     <footer class="text-center py-4 px-4 text-xs text-slate-500 font-medium">
-      © 2026 <strong>ECO-TRACE LMS</strong> • Inovasi Media Pembelajaran IPA SMP Fase D • Berbasis Indikator Komunikasi Greenstein (2012)
+      © 2026 <strong>ECO-TRACE</strong> • Media Inovasi Pembelajaran Digital IPA SMP Fase D
     </footer>
   </div>
 
-  <!-- ==================== VIEW 2: STUDENT LMS WORKSPACE ==================== -->
+  <!-- ==================== VIEW 2: RUANG BELAJAR SISWA ==================== -->
   <div id="view-student-lms" class="hidden min-h-screen flex-col lg:flex-row">
-    <!-- Sidebar Desktop -->
+    <!-- Sidebar Desktop (100% Fokus Belajar Siswa, Tanpa Mode Guru/Skor) -->
     <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r-2 border-eco-100 shadow-sm z-30">
-      <!-- Brand -->
       <div class="p-5 border-b border-eco-100 flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-eco-500 to-skytech-500 text-white flex items-center justify-center shadow">
           <i class="fa-solid fa-earth-asia text-lg"></i>
         </div>
         <div>
-          <h1 class="font-display font-black text-lg text-eco-800 leading-none">ECO-TRACE</h1>
+          <h1 class="font-display font-bold text-xl text-eco-800 leading-none">ECO-TRACE</h1>
           <span class="text-[11px] font-bold text-slate-400">IPA SMP Fase D</span>
         </div>
       </div>
 
-      <!-- Student Profile Mini Card -->
+      <!-- Kartu Profil Siswa -->
       <div class="p-4 mx-3 mt-4 rounded-2xl bg-gradient-to-br from-eco-50 to-skytech-50 border border-eco-200">
-        <div class="flex items-center gap-3 mb-2.5">
-          <div class="w-10 h-10 rounded-full bg-eco-500 text-white font-display font-black flex items-center justify-center text-base shadow-sm" id="sidebar-avatar">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-full bg-eco-500 text-white font-display font-bold flex items-center justify-center text-base shadow-sm" id="sidebar-avatar">
             S
           </div>
           <div class="overflow-hidden">
-            <p id="sidebar-student-name" class="font-display font-extrabold text-sm text-slate-800 truncate">Nama Siswa</p>
+            <p id="sidebar-student-name" class="font-display font-bold text-sm text-slate-800 truncate">Nama Siswa</p>
             <p id="sidebar-student-meta" class="text-[11px] font-semibold text-slate-500 truncate">Kelas • Absen</p>
           </div>
         </div>
-        <!-- XP & Progress Bar -->
-        <div class="flex items-center justify-between text-[11px] font-extrabold text-eco-800 mb-1">
-          <span><i class="fa-solid fa-star text-sun-500 mr-1"></i><span id="sidebar-xp">0</span> XP</span>
-          <span id="sidebar-progress-text">0% Selesai</span>
+        <!-- Bilah Progres Tahapan Belajar -->
+        <div class="flex items-center justify-between text-[11px] font-bold text-eco-800 mb-1">
+          <span><i class="fa-solid fa-route text-eco-600 mr-1"></i>Progres Misi</span>
+          <span id="sidebar-progress-text">0%</span>
         </div>
         <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-eco-200">
           <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-eco-500 to-skytech-500 rounded-full transition-all duration-500" style="width: 0%"></div>
         </div>
       </div>
 
-      <!-- Navigation Menu -->
-      <nav class="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto" id="desktop-nav">
-        <button onclick="switchStudentTab('dashboard')" data-tab="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
+      <!-- Menu Navigasi 5 Tahap -->
+      <nav class="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto">
+        <button type="button" onclick="switchStudentTab('dashboard')" data-tab="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
           <span class="w-8 h-8 rounded-xl bg-eco-100 text-eco-600 flex items-center justify-center"><i class="fa-solid fa-compass"></i></span>
           <span>Beranda & Peta Misi</span>
         </button>
 
-        <button onclick="switchStudentTab('pretest')" data-tab="pretest" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
+        <button type="button" onclick="switchStudentTab('pretest')" data-tab="pretest" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-clipboard-question"></i></span>
             <span>1. Pretest (Awal)</span>
@@ -432,7 +392,7 @@
           <span id="badge-pretest" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-extrabold">Belum</span>
         </button>
 
-        <button onclick="switchStudentTab('materi')" data-tab="materi" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
+        <button type="button" onclick="switchStudentTab('materi')" data-tab="materi" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-xl bg-skytech-100 text-skytech-600 flex items-center justify-center"><i class="fa-solid fa-book-open-reader"></i></span>
             <span>2. Materi (4 Bab)</span>
@@ -440,15 +400,15 @@
           <span id="badge-materi" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-extrabold">0/4</span>
         </button>
 
-        <button onclick="switchStudentTab('puzzle')" data-tab="puzzle" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
+        <button type="button" onclick="switchStudentTab('puzzle')" data-tab="puzzle" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-puzzle-piece"></i></span>
             <span>3. Edu-Kit Puzzle</span>
           </div>
-          <span id="badge-puzzle" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-extrabold">Misi</span>
+          <span id="badge-puzzle" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-extrabold">0/4</span>
         </button>
 
-        <button onclick="switchStudentTab('posttest')" data-tab="posttest" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
+        <button type="button" onclick="switchStudentTab('posttest')" data-tab="posttest" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-pen-nib"></i></span>
             <span>4. Posttest Uraian</span>
@@ -456,7 +416,7 @@
           <span id="badge-posttest" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-extrabold">Belum</span>
         </button>
 
-        <button onclick="switchStudentTab('refleksi')" data-tab="refleksi" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
+        <button type="button" onclick="switchStudentTab('refleksi')" data-tab="refleksi" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-600 hover:bg-eco-50 transition">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-heart-circle-check"></i></span>
             <span>5. Refleksi Belajar</span>
@@ -465,165 +425,143 @@
         </button>
       </nav>
 
-      <!-- Bottom Actions -->
-      <div class="p-3 border-t border-eco-100 space-y-2">
-        <button onclick="openTeacherLoginModal()" class="w-full py-2 px-3 rounded-xl bg-skytech-50 hover:bg-skytech-100 text-skytech-700 text-xs font-extrabold flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-chalkboard-user"></i> Masuk Mode Guru
-        </button>
-        <button onclick="logoutStudent()" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold flex items-center justify-center gap-2 transition">
+      <!-- Tombol Ganti Akun Siswa -->
+      <div class="p-3 border-t border-eco-100">
+        <button type="button" onclick="logoutStudent()" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold flex items-center justify-center gap-2 transition">
           <i class="fa-solid fa-right-from-bracket"></i> Ganti Akun Siswa
         </button>
       </div>
     </aside>
 
-    <!-- Mobile Top Header -->
+    <!-- Header Mobile -->
     <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-eco-100 px-4 py-3 flex items-center justify-between shadow-sm">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-eco-500 to-skytech-500 text-white flex items-center justify-center">
           <i class="fa-solid fa-earth-asia"></i>
         </div>
         <div>
-          <span class="font-display font-black text-base text-eco-800 block leading-none">ECO-TRACE</span>
+          <span class="font-display font-bold text-base text-eco-800 block leading-none">ECO-TRACE</span>
           <span id="mobile-student-name" class="text-[11px] font-bold text-slate-500">Siswa</span>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
-          <i class="fa-solid fa-star text-amber-500 mr-1"></i><span id="mobile-xp">0</span> XP
+        <span class="px-2.5 py-1 rounded-full bg-eco-100 text-eco-800 text-xs font-extrabold">
+          Misi: <span id="mobile-progress">0%</span>
         </span>
-        <button onclick="logoutStudent()" title="Ganti Siswa" class="p-2 rounded-xl bg-slate-100 text-slate-600 text-xs">
+        <button type="button" onclick="logoutStudent()" title="Ganti Siswa" class="p-2 rounded-xl bg-slate-100 text-slate-600 text-xs">
           <i class="fa-solid fa-right-from-bracket"></i>
         </button>
       </div>
     </header>
 
-    <!-- Main Content Area -->
+    <!-- Area Konten Utama -->
     <main class="flex-1 lg:pl-72 pb-24 lg:pb-10">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <!-- Auto-save Indicator Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 bg-white/80 backdrop-blur px-4 py-2 rounded-2xl border border-eco-100 text-xs">
+        <!-- Bilah Identitas & Simpan Otomatis -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 bg-white/85 backdrop-blur px-4 py-2.5 rounded-2xl border border-eco-100 text-xs">
           <div class="flex items-center gap-2 text-slate-600 font-semibold">
             <span class="w-2 h-2 rounded-full bg-eco-500"></span>
-            <span id="school-display-bar">SMP Negeri • Fase D</span>
+            <span id="school-display-bar">SMP • Fase D</span>
           </div>
-          <div class="flex items-center gap-3">
-            <span id="autosave-status" class="text-eco-700 font-bold flex items-center gap-1">
-              <i class="fa-solid fa-cloud-check"></i> Tersimpan otomatis
-            </span>
-          </div>
+          <span id="autosave-status" class="text-eco-700 font-bold flex items-center gap-1">
+            <i class="fa-solid fa-cloud-check"></i> Jawaban tersimpan otomatis
+          </span>
         </div>
 
-        <!-- ==================== TAB 1: DASHBOARD / PETA MISI ==================== -->
+        <!-- ==================== TAB 1: BERANDA & PETA MISI ==================== -->
         <section id="tab-dashboard" class="student-tab space-y-6">
-          <!-- Hero Welcome Card -->
           <div class="rounded-[2rem] bg-gradient-to-r from-eco-600 via-teal-600 to-skytech-600 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
             <div class="relative z-10 max-w-2xl">
-              <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider mb-3">
-                🚀 Peta Petualangan Eco-Trace
+              <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-3">
+                🌱 Peta Petualangan Eco-Trace
               </span>
-              <h2 class="font-display font-black text-2xl sm:text-3xl mb-2">
+              <h2 class="font-display font-bold text-2xl sm:text-3xl mb-2">
                 Halo, <span id="dash-greeting-name">Sobat Bumi</span>! 👋
               </h2>
               <p class="text-eco-50 text-sm sm:text-base mb-5 leading-relaxed">
-                Ikuti 5 tahapan misi di bawah ini untuk menguasai materi <strong>Pemanasan Global</strong>, memecahkan <strong>Puzzle Edu-Kit</strong>, dan melatih keterampilan komunikasimu!
+                Ikuti 5 tahapan petualangan belajar di bawah ini untuk memahami fenomena <strong>Pemanasan Global</strong>, menyusun <strong>Puzzle Edu-Kit</strong>, dan merancang solusi untuk Bumi kita!
               </p>
               <div class="flex flex-wrap gap-3">
-                <button onclick="switchStudentTab('pretest')" class="btn-3d bg-sun-400 hover:bg-sun-300 text-slate-900 font-display font-black text-sm px-5 py-3 rounded-2xl flex items-center gap-2">
+                <button type="button" onclick="switchStudentTab('pretest')" class="btn-3d bg-sun-400 hover:bg-sun-300 text-slate-900 font-display font-bold text-sm px-5 py-3 rounded-2xl flex items-center gap-2">
                   <i class="fa-solid fa-play"></i> Mulai dari Pretest
                 </button>
-                <button onclick="switchStudentTab('puzzle')" class="bg-white/20 hover:bg-white/30 text-white font-display font-extrabold text-sm px-5 py-3 rounded-2xl backdrop-blur transition flex items-center gap-2">
-                  <i class="fa-solid fa-puzzle-piece"></i> Langsung ke Puzzle Edu-Kit
+                <button type="button" onclick="switchStudentTab('puzzle')" class="bg-white/20 hover:bg-white/30 text-white font-display font-bold text-sm px-5 py-3 rounded-2xl backdrop-blur transition flex items-center gap-2">
+                  <i class="fa-solid fa-puzzle-piece"></i> Mainkan Puzzle Edu-Kit
                 </button>
               </div>
             </div>
             <i class="fa-solid fa-earth-americas text-[180px] text-white/10 absolute -right-8 -bottom-10 pointer-events-none"></i>
           </div>
 
-          <!-- Pengumuman / Materi Tambahan dari Guru (jika ada) -->
-          <div id="teacher-materials-banner" class="hidden eco-card rounded-3xl p-5 border-2 border-skytech-200 bg-skytech-50/70">
-            <div class="flex items-center gap-2.5 mb-2">
-              <span class="w-8 h-8 rounded-xl bg-skytech-500 text-white flex items-center justify-center"><i class="fa-solid fa-bullhorn"></i></span>
-              <h3 class="font-display font-extrabold text-base text-skytech-900">Info & Dokumen Pendukung dari Guru</h3>
-            </div>
-            <div id="student-teacher-docs-list" class="space-y-2 text-sm"></div>
-          </div>
-
-          <!-- 5 Step Mission Cards -->
+          <!-- Kartu 5 Tahap Pembelajaran -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Step 1 -->
             <div onclick="switchStudentTab('pretest')" class="eco-card rounded-3xl p-5 cursor-pointer hover:border-amber-400 hover:-translate-y-1 transition group">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
                   <i class="fa-solid fa-clipboard-question"></i>
                 </span>
-                <span id="card-status-pretest" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Langkah 1</span>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Tahap 1</span>
               </div>
-              <h3 class="font-display font-extrabold text-lg text-slate-800 mb-1">Pretest Diagnostik</h3>
-              <p class="text-xs text-slate-500 mb-3">5 soal pilihan ganda fenomena alam untuk mengukur pengetahuan awalmu.</p>
-              <span class="text-xs font-extrabold text-amber-600 group-hover:underline">Kerjakan Sekarang <i class="fa-solid fa-arrow-right ml-1"></i></span>
+              <h3 class="font-display font-bold text-lg text-slate-800 mb-1">Pretest Awal</h3>
+              <p class="text-xs text-slate-500 mb-3">5 soal pilihan ganda fenomena alam sebelum membaca materi.</p>
+              <span class="text-xs font-extrabold text-amber-600 group-hover:underline">Mulai Pretest <i class="fa-solid fa-arrow-right ml-1"></i></span>
             </div>
 
-            <!-- Step 2 -->
             <div onclick="switchStudentTab('materi')" class="eco-card rounded-3xl p-5 cursor-pointer hover:border-skytech-400 hover:-translate-y-1 transition group">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-11 h-11 rounded-2xl bg-skytech-100 text-skytech-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
                   <i class="fa-solid fa-book-open-reader"></i>
                 </span>
-                <span id="card-status-materi" class="text-xs font-extrabold px-3 py-1 rounded-full bg-skytech-50 text-skytech-700 border border-skytech-200">4 Subbab</span>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-skytech-50 text-skytech-700 border border-skytech-200">Tahap 2</span>
               </div>
-              <h3 class="font-display font-extrabold text-lg text-slate-800 mb-1">Materi Interaktif</h3>
-              <p class="text-xs text-slate-500 mb-3">4 bab lengkap dengan simulasi, fenomena harian, pertanyaan pemantik & kuis.</p>
-              <span class="text-xs font-extrabold text-skytech-600 group-hover:underline">Pelajari Materi <i class="fa-solid fa-arrow-right ml-1"></i></span>
+              <h3 class="font-display font-bold text-lg text-slate-800 mb-1">Materi (4 Subbab)</h3>
+              <p class="text-xs text-slate-500 mb-3">Penjelasan ringkas, ilustrasi animasi, pertanyaan pemantik & kuis singkat.</p>
+              <span class="text-xs font-extrabold text-skytech-600 group-hover:underline">Buka Materi <i class="fa-solid fa-arrow-right ml-1"></i></span>
             </div>
 
-            <!-- Step 3 -->
             <div onclick="switchStudentTab('puzzle')" class="eco-card rounded-3xl p-5 cursor-pointer hover:border-purple-400 hover:-translate-y-1 transition group">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
                   <i class="fa-solid fa-puzzle-piece"></i>
                 </span>
-                <span id="card-status-puzzle" class="text-xs font-extrabold px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">Inti Edu-Kit</span>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">Tahap 3</span>
               </div>
-              <h3 class="font-display font-extrabold text-lg text-slate-800 mb-1">Puzzle & LKPD Digital</h3>
-              <p class="text-xs text-slate-500 mb-3">Susun 4 puzzle Eco-Trace drag-and-drop & latih 6 indikator komunikasi.</p>
-              <span class="text-xs font-extrabold text-purple-600 group-hover:underline">Mainkan & Analisis <i class="fa-solid fa-arrow-right ml-1"></i></span>
+              <h3 class="font-display font-bold text-lg text-slate-800 mb-1">Edu-Kit Puzzle Digital</h3>
+              <p class="text-xs text-slate-500 mb-3">Susun 4 gambar puzzle Eco-Trace & lengkapi lembar komunikasi ilmiah.</p>
+              <span class="text-xs font-extrabold text-purple-600 group-hover:underline">Susun Puzzle <i class="fa-solid fa-arrow-right ml-1"></i></span>
             </div>
 
-            <!-- Step 4 -->
             <div onclick="switchStudentTab('posttest')" class="eco-card rounded-3xl p-5 cursor-pointer hover:border-rose-400 hover:-translate-y-1 transition group">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
                   <i class="fa-solid fa-pen-nib"></i>
                 </span>
-                <span id="card-status-posttest" class="text-xs font-extrabold px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">5 Uraian</span>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">Tahap 4</span>
               </div>
-              <h3 class="font-display font-extrabold text-lg text-slate-800 mb-1">Posttest Uraian</h3>
-              <p class="text-xs text-slate-500 mb-3">5 soal uraian singkat berbasis fenomena alam untuk mengukur pemahaman akhir.</p>
-              <span class="text-xs font-extrabold text-rose-600 group-hover:underline">Jawab Posttest <i class="fa-solid fa-arrow-right ml-1"></i></span>
+              <h3 class="font-display font-bold text-lg text-slate-800 mb-1">Posttest Uraian Singkat</h3>
+              <p class="text-xs text-slate-500 mb-3">5 soal uraian singkat berbasis fenomena alam setelah belajar.</p>
+              <span class="text-xs font-extrabold text-rose-600 group-hover:underline">Kerjakan Posttest <i class="fa-solid fa-arrow-right ml-1"></i></span>
             </div>
 
-            <!-- Step 5 -->
-            <div onclick="switchStudentTab('refleksi')" class="eco-card rounded-3xl p-5 cursor-pointer hover:border-teal-400 hover:-translate-y-1 transition group sm:col-span-2 lg:col-span-2 bg-gradient-to-br from-white to-teal-50/60">
+            <div onclick="switchStudentTab('refleksi')" class="eco-card rounded-3xl p-5 cursor-pointer hover:border-teal-400 hover:-translate-y-1 transition group sm:col-span-2 bg-gradient-to-br from-white to-teal-50/70">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-11 h-11 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
                   <i class="fa-solid fa-heart-circle-check"></i>
                 </span>
-                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-teal-100 text-teal-800">Langkah 5 • Penutup</span>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-teal-100 text-teal-800">Tahap 5 • Penutup</span>
               </div>
-              <h3 class="font-display font-extrabold text-lg text-slate-800 mb-1">Lembar Refleksi Pembelajaran</h3>
-              <p class="text-xs text-slate-600 mb-3">Ceritakan pengalaman seru belajarmu, hal baru dari Puzzle Edu-Kit, dan tuliskan janji aksi ramah lingkunganmu untuk Bumi!</p>
-              <span class="text-xs font-extrabold text-teal-700 group-hover:underline">Isi Lembar Refleksi <i class="fa-solid fa-arrow-right ml-1"></i></span>
+              <h3 class="font-display font-bold text-lg text-slate-800 mb-1">Refleksi Pembelajaran</h3>
+              <p class="text-xs text-slate-600 mb-3">Bagikan kesan belajarmu, hal baru yang kamu temukan dari puzzle, dan janji aksi ramah lingkunganmu!</p>
+              <span class="text-xs font-extrabold text-teal-700 group-hover:underline">Isi Refleksi <i class="fa-solid fa-arrow-right ml-1"></i></span>
             </div>
           </div>
 
-          <!-- Lencana / Badges Gamifikasi -->
+          <!-- Koleksi Lencana Detektif Bumi -->
           <div class="eco-card rounded-3xl p-6">
-            <h3 class="font-display font-extrabold text-lg text-slate-800 mb-4 flex items-center gap-2">
-              <i class="fa-solid fa-medal text-sun-500"></i> Koleksi Lencana Detektif Bumi
+            <h3 class="font-display font-bold text-lg text-slate-800 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-medal text-sun-500"></i> Lencana Petualangan Detektif Bumi
             </h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="badges-grid">
-              <!-- Rendered by JS -->
-            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="badges-grid"></div>
           </div>
         </section>
 
@@ -633,196 +571,168 @@
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
               <div>
                 <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">TAHAP 1 • EVALUASI AWAL</span>
-                <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800 mt-2">Pretest: Fenomena Pemanasan Global</h2>
-                <p class="text-sm text-slate-500 mt-1">Kerjakan 5 soal pilihan ganda berikut sebelum membaca materi. Nilai otomatis muncul setelah selesai!</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mt-2">Pretest: Fenomena Pemanasan Global</h2>
+                <p class="text-sm text-slate-500 mt-1">Pilih satu jawaban yang paling tepat untuk setiap fenomena alam berikut sebelum mempelajari materi.</p>
               </div>
-              <div class="flex items-center gap-2">
-                <button onclick="shufflePretestQuestions()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold flex items-center gap-1.5 transition">
-                  <i class="fa-solid fa-shuffle"></i> Acak Urutan Soal
-                </button>
-              </div>
+              <button type="button" onclick="shufflePretestQuestions()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-shuffle"></i> Acak Urutan Soal
+              </button>
             </div>
 
-            <!-- Container Soal Pretest -->
             <div id="pretest-questions-container" class="space-y-6"></div>
 
-            <!-- Action Submit Pretest -->
             <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-              <div id="pretest-result-banner" class="hidden px-4 py-3 rounded-2xl bg-eco-50 border border-eco-200 text-eco-900 text-sm font-bold"></div>
+              <div id="pretest-result-banner" class="hidden px-4 py-3 rounded-2xl bg-eco-50 border border-eco-200 text-eco-900 text-xs sm:text-sm font-bold">
+                <i class="fa-solid fa-circle-check text-eco-600 mr-1.5"></i> Jawaban Pretest sudah tersimpan! Baca pembahasan di atas lalu lanjutkan ke <strong>Materi (4 Bab)</strong>.
+              </div>
               <div class="flex gap-3 ml-auto">
-                <button onclick="resetPretest()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
-                  Ulangi Pretest
+                <button type="button" onclick="resetPretest()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
+                  Ulangi Pilihan
                 </button>
-                <button onclick="submitPretest()" class="btn-3d bg-amber-500 hover:bg-amber-600 text-white font-display font-black text-sm px-6 py-3 rounded-2xl shadow-lg shadow-amber-500/30 flex items-center gap-2">
-                  <i class="fa-solid fa-paper-plane"></i> Kirim Jawaban Pretest
+                <button type="button" onclick="submitPretest()" class="btn-3d bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-sm px-6 py-3 rounded-2xl shadow-lg shadow-amber-500/30 flex items-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i> Simpan Jawaban Pretest
                 </button>
               </div>
             </div>
-
-            <!-- Riwayat Pengerjaan Pretest -->
-            <div id="pretest-history-box" class="mt-6 hidden">
-              <h4 class="font-display font-extrabold text-sm text-slate-700 mb-2"><i class="fa-solid fa-clock-rotate-left mr-1 text-slate-400"></i> Riwayat Pengerjaan Pretest</h4>
-              <div id="pretest-history-list" class="space-y-2 text-xs"></div>
-            </div>
           </div>
         </section>
 
-        <!-- ==================== TAB 3: MATERI PEMBELAJARAN (4 BAB) ==================== -->
+        <!-- ==================== TAB 3: MATERI PEMBELAJARAN (4 SUBBAB) ==================== -->
         <section id="tab-materi" class="student-tab hidden space-y-6">
-          <!-- Sub-tab Selector Materi 1 - 4 -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="materi-selector-tabs">
-            <!-- Rendered by JS -->
-          </div>
-
-          <!-- Active Materi Content Card -->
-          <div id="materi-content-container" class="eco-card rounded-3xl p-6 sm:p-8">
-            <!-- Rendered dynamically by JS -->
-          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="materi-selector-tabs"></div>
+          <div id="materi-content-container" class="eco-card rounded-3xl p-6 sm:p-8"></div>
         </section>
 
-        <!-- ==================== TAB 4: EDU-KIT PUZZLE DIGITAL & KOMUNIKASI GREENSTEIN ==================== -->
+        <!-- ==================== TAB 4: EDU-KIT PUZZLE DIGITAL & KOMUNIKASI ==================== -->
         <section id="tab-puzzle" class="student-tab hidden space-y-6">
-          <!-- Header Banner -->
+          <!-- Header & Pemilih 4 Seri Puzzle -->
           <div class="eco-card rounded-3xl p-6 bg-gradient-to-r from-purple-50 via-white to-eco-50 border-2 border-purple-200">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold">TAHAP 3 • AKTIVITAS INTI EDU-KIT</span>
-                <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800 mt-2">Puzzle Digital Eco-Trace & Eksplorasi</h2>
-                <p class="text-sm text-slate-600 mt-1">Pilih salah satu dari 4 keping puzzle Edu-Kit, susun gambarnya dengan cara <strong>drag-and-drop</strong> (atau klik tukar posisi), lalu pelajari informasi di balik setiap bagiannya!</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mt-2">Puzzle Digital Eco-Trace</h2>
+                <p class="text-sm text-slate-600 mt-1">Pilih salah satu dari 4 seri puzzle Edu-Kit, susun potongan gambar dengan cara <strong>seret & lepas (drag-and-drop)</strong> atau klik 2 kotak untuk menukar posisi!</p>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="px-3.5 py-2 rounded-2xl bg-white border border-purple-200 text-xs font-extrabold text-purple-700 shadow-sm">
-                  <i class="fa-solid fa-puzzle-piece mr-1"></i> Selesai: <span id="puzzle-completed-count">0</span>/4 Tema
-                </span>
-              </div>
+              <span class="px-3.5 py-2 rounded-2xl bg-white border border-purple-200 text-xs font-extrabold text-purple-700 shadow-sm shrink-0">
+                <i class="fa-solid fa-puzzle-piece mr-1"></i> Tersusun: <span id="puzzle-completed-count">0</span>/4 Puzzle
+              </span>
             </div>
 
-            <!-- 4 Pilihan Tema Puzzle dari Dataset Gambar -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5" id="puzzle-theme-cards">
-              <!-- Rendered by JS -->
-            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5" id="puzzle-theme-cards"></div>
           </div>
 
-          <!-- Interactive Puzzle Board + Info Hotspot -->
+          <!-- Papan Puzzle & Bedah Informasi -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Left: Game Canvas / Drag & Drop Board -->
+            <!-- Kiri: Papan Susun Puzzle -->
             <div class="lg:col-span-7 eco-card rounded-3xl p-5 sm:p-6">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
-                  <h3 id="active-puzzle-title" class="font-display font-extrabold text-lg text-slate-800">Tema 1: Penyebab Pemanasan Global (Emisi CO₂)</h3>
-                  <p class="text-xs text-slate-500">Seret (drag) potongan ke kotak lain atau klik 2 potongan untuk menukar posisi.</p>
+                  <h3 id="active-puzzle-title" class="font-display font-bold text-lg text-slate-800">Puzzle 1</h3>
+                  <p class="text-xs text-slate-500">Seret potongan gambar atau ketuk 2 potongan untuk menukar letaknya.</p>
                 </div>
                 <div class="flex items-center gap-2">
                   <select id="puzzle-grid-size" onchange="initPuzzleGame()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-xs font-extrabold text-slate-700 border border-slate-200">
                     <option value="3" selected>Grid 3×3 (Mudah)</option>
                     <option value="4">Grid 4×4 (Tantangan)</option>
                   </select>
-                  <button onclick="initPuzzleGame()" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 text-xs font-extrabold transition">
+                  <button type="button" onclick="initPuzzleGame()" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 text-xs font-extrabold transition">
                     <i class="fa-solid fa-rotate-right mr-1"></i> Acak
                   </button>
                 </div>
               </div>
 
-              <!-- Stats Bar -->
+              <!-- Penghitung Langkah & Waktu -->
               <div class="grid grid-cols-3 gap-2 mb-4 text-center">
                 <div class="bg-slate-50 rounded-2xl py-2 px-3 border border-slate-100">
                   <span class="text-[10px] font-bold text-slate-400 uppercase block">Langkah</span>
-                  <span id="puzzle-moves" class="font-display font-black text-base text-slate-800">0</span>
+                  <span id="puzzle-moves" class="font-display font-bold text-base text-slate-800">0</span>
                 </div>
                 <div class="bg-slate-50 rounded-2xl py-2 px-3 border border-slate-100">
                   <span class="text-[10px] font-bold text-slate-400 uppercase block">Waktu</span>
-                  <span id="puzzle-timer" class="font-display font-black text-base text-skytech-600">00:00</span>
+                  <span id="puzzle-timer" class="font-display font-bold text-base text-skytech-600">00:00</span>
                 </div>
                 <div class="bg-slate-50 rounded-2xl py-2 px-3 border border-slate-100">
                   <span class="text-[10px] font-bold text-slate-400 uppercase block">Status</span>
-                  <span id="puzzle-status-badge" class="font-display font-black text-xs text-amber-600">Menyusun...</span>
+                  <span id="puzzle-status-badge" class="font-display font-bold text-xs text-amber-600">Menyusun...</span>
                 </div>
               </div>
 
-              <!-- Puzzle Grid Container -->
+              <!-- Kotak Papan Puzzle (CSS Background Slicing — 100% Anti-CORS & Tajam) -->
               <div class="relative max-w-md mx-auto aspect-square bg-slate-100 rounded-2xl p-2 border-2 border-dashed border-purple-300 shadow-inner">
-                <div id="puzzle-board" class="w-full h-full grid grid-cols-3 gap-1.5">
-                  <!-- Puzzle slices injected here -->
-                </div>
+                <div id="puzzle-board" class="w-full h-full grid grid-cols-3 gap-1.5"></div>
 
-                <!-- Overlay Petunjuk Gambar Utuh (Hint) -->
+                <!-- Pratinjau Gambar Utuh Saat Tombol Intip Ditahan -->
                 <div id="puzzle-hint-overlay" class="hidden absolute inset-2 rounded-xl overflow-hidden bg-white/95 z-30 flex flex-col items-center justify-center p-3 border-2 border-purple-400">
-                  <img id="puzzle-hint-img" src="" alt="Pratinjau Puzzle" class="max-h-[82%] w-auto rounded-lg shadow-md object-contain" />
+                  <img id="puzzle-hint-img" src="" alt="Pratinjau Gambar Utuh Puzzle" class="max-h-[84%] w-auto rounded-lg shadow-md object-contain" />
                   <p class="text-xs font-extrabold text-purple-800 mt-2">Pratinjau Gambar Utuh Edu-Kit</p>
                 </div>
               </div>
 
-              <!-- Helper Buttons -->
-              <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
-                <button onmousedown="togglePuzzleHint(true)" onmouseup="togglePuzzleHint(false)" onmouseleave="togglePuzzleHint(false)" ontouchstart="togglePuzzleHint(true)" ontouchend="togglePuzzleHint(false)"
-                  class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-extrabold flex items-center gap-1.5 select-none">
-                  <i class="fa-solid fa-eye"></i> Tahan untuk Intip Gambar Asli
+              <!-- Tombol Intip Gambar Utuh -->
+              <div class="flex justify-center mt-4">
+                <button type="button"
+                  onmousedown="togglePuzzleHint(true)"
+                  onmouseup="togglePuzzleHint(false)"
+                  onmouseleave="togglePuzzleHint(false)"
+                  ontouchstart="togglePuzzleHint(true)"
+                  ontouchend="togglePuzzleHint(false)"
+                  class="px-5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold flex items-center gap-2 select-none shadow-sm">
+                  <i class="fa-solid fa-eye"></i> Tahan Tombol Ini untuk Mengintip Gambar Utuh
                 </button>
-                <label class="cursor-pointer px-4 py-2 rounded-xl bg-skytech-100 hover:bg-skytech-200 text-skytech-800 text-xs font-extrabold flex items-center gap-1.5">
-                  <i class="fa-solid fa-image"></i> Muat File Gambar Lokal
-                  <input type="file" accept="image/*" onchange="handleCustomSinglePuzzleImage(event)" class="hidden" />
-                </label>
               </div>
             </div>
 
-            <!-- Right: Penjelasan Informasi Setiap Bagian Puzzle -->
+            <!-- Kanan: Petunjuk & Penjelasan Bagian Puzzle -->
             <div class="lg:col-span-5 eco-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
               <div>
                 <div class="flex items-center gap-2 mb-3">
                   <span class="w-8 h-8 rounded-xl bg-eco-100 text-eco-600 flex items-center justify-center"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
-                  <h3 class="font-display font-extrabold text-lg text-slate-800">Bedah Informasi Puzzle</h3>
+                  <h3 class="font-display font-bold text-lg text-slate-800">Bedah Informasi Puzzle</h3>
                 </div>
-                <p class="text-xs text-slate-500 mb-4">Klik setiap poin informasi di bawah untuk memahami hubungan sebab-akibat pada gambar puzzle ini:</p>
 
-                <!-- Petunjuk Penyusunan -->
                 <div class="p-3.5 rounded-2xl bg-skytech-50 border border-skytech-200 mb-4">
-                  <h4 class="font-display font-extrabold text-xs text-skytech-800 uppercase mb-1">
+                  <h4 class="font-display font-bold text-xs text-skytech-800 uppercase mb-1">
                     <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Petunjuk Penyusunan:
                   </h4>
                   <p id="puzzle-instructions-text" class="text-xs text-skytech-900 leading-relaxed"></p>
                 </div>
 
-                <!-- Hotspot Information List -->
-                <div id="puzzle-parts-list" class="space-y-2.5">
-                  <!-- Rendered by JS -->
-                </div>
+                <h4 class="font-display font-bold text-xs text-slate-500 uppercase mb-2">Informasi Penting pada Gambar:</h4>
+                <div id="puzzle-parts-list" class="space-y-2.5"></div>
               </div>
 
               <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
-                <i class="fa-solid fa-circle-info text-purple-500"></i>
-                <span>Setelah menyusun puzzle, lanjutkan mengisi <strong>Lembar Aktivitas Siswa</strong> di bawah!</span>
+                <i class="fa-solid fa-arrow-down text-purple-500"></i>
+                <span>Setelah menyusun puzzle, lanjutkan mengisi <strong>Aktivitas Analisis Puzzle</strong> di bawah!</span>
               </div>
             </div>
           </div>
 
-          <!-- Lembar Aktivitas Siswa: 6 Indikator Komunikasi Greenstein (2012) -->
+          <!-- Lembar Aktivitas Siswa: 6 Indikator Keterampilan Komunikasi Greenstein (2012) -->
           <div class="eco-card rounded-3xl p-6 sm:p-8 border-2 border-eco-200">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div>
-                <span class="px-3 py-1 rounded-full bg-eco-100 text-eco-800 text-xs font-extrabold">LEMBAR KERJA DIGITAL • GREENSTEIN (2012)</span>
-                <h3 class="font-display font-black text-xl sm:text-2xl text-slate-800 mt-1.5">Aktivitas Analisis Puzzle & Keterampilan Komunikasi</h3>
-                <p class="text-xs sm:text-sm text-slate-500">Jawablah pertanyaan berikut berdasarkan pengamatanmu pada ke-4 gambar puzzle Edu-Kit Eco-Trace.</p>
+                <span class="px-3 py-1 rounded-full bg-eco-100 text-eco-800 text-xs font-extrabold">LEMBAR AKTIVITAS • KETERAMPILAN KOMUNIKASI</span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800 mt-1.5">Eksplorasi & Komunikasi Informasi Puzzle Eco-Trace</h3>
+                <p class="text-xs sm:text-sm text-slate-500">Tuliskan hasil pengamatan dan gagasanmu berdasarkan ke-4 gambar puzzle di atas.</p>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold">
-                6 Indikator Komunikasi
-              </span>
             </div>
 
             <form id="puzzle-lkpd-form" onsubmit="savePuzzleActivity(event)" class="space-y-5">
               <!-- Indikator 1 -->
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <label class="block font-display font-extrabold text-sm text-slate-800 mb-1">
-                  1. [Memahami Informasi] Identifikasi Informasi pada Puzzle
+                <label class="block font-display font-bold text-sm text-slate-800 mb-1">
+                  1. Mengidentifikasi Informasi pada Puzzle
                 </label>
                 <p class="text-xs text-slate-500 mb-2.5">Sebutkan gas polutan utama dan minimal 3 sumber aktivitas manusia yang terlihat pada Puzzle 1 (Emisi CO₂) dan Puzzle 2 (Emisi SO₂)!</p>
-                <textarea id="lkpd-ind1" rows="3" oninput="autoSaveStudentData()" placeholder="Tulis hasil pengamatanmu di sini..."
+                <textarea id="lkpd-ind1" rows="3" oninput="autoSaveStudentData()" placeholder="Tuliskan hasil pengamatanmu di sini..."
                   class="w-full p-3.5 rounded-xl bg-white border-2 border-slate-200 focus:border-eco-500 focus:outline-none text-sm"></textarea>
               </div>
 
               <!-- Indikator 2 -->
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <label class="block font-display font-extrabold text-sm text-slate-800 mb-1">
-                  2. [Mengemukakan Gagasan] Hubungan Aktivitas Manusia dengan Pemanasan Global
+                <label class="block font-display font-bold text-sm text-slate-800 mb-1">
+                  2. Hubungan Aktivitas Manusia dengan Pemanasan Global
                 </label>
                 <p class="text-xs text-slate-500 mb-2.5">Menurut pendapatmu, bagaimana penebangan hutan (deforestasi) dan asap kendaraan bermotor secara bersamaan mempercepat kenaikan suhu bumi?</p>
                 <textarea id="lkpd-ind2" rows="3" oninput="autoSaveStudentData()" placeholder="Kemukakan gagasan ilmiahmu..."
@@ -831,8 +741,8 @@
 
               <!-- Indikator 3 -->
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <label class="block font-display font-extrabold text-sm text-slate-800 mb-1">
-                  3. [Menggunakan Bukti] Analisis Dampak pada Ekosistem Laut & Perairan
+                <label class="block font-display font-bold text-sm text-slate-800 mb-1">
+                  3. Bukti Dampak pada Ekosistem Laut & Perairan
                 </label>
                 <p class="text-xs text-slate-500 mb-2.5">Berdasarkan bukti gambar pada Puzzle 3 (Pengasaman Laut) dan Puzzle 4 (Hujan Asam), apa yang terjadi pada pH air laut, cangkang kerang, dan terumbu karang?</p>
                 <textarea id="lkpd-ind3" rows="3" oninput="autoSaveStudentData()" placeholder="Jelaskan bukti yang ada pada gambar puzzle..."
@@ -841,33 +751,33 @@
 
               <!-- Indikator 4 -->
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <label class="block font-display font-extrabold text-sm text-slate-800 mb-1">
-                  4. [Memberikan Tanggapan] Sikap Kritis terhadap Fenomena Lingkungan
+                <label class="block font-display font-bold text-sm text-slate-800 mb-1">
+                  4. Tanggapan Kritis terhadap Fenomena Lingkungan Sekitar
                 </label>
-                <p class="text-xs text-slate-500 mb-2.5">Bagaimana tanggapanmu jika di sekitar sekolah atau rumahmu masih banyak warga yang membakar sampah plastik dan menggunakan kendaraan bermotor untuk jarak dekat?</p>
+                <p class="text-xs text-slate-500 mb-2.5">Bagaimana tanggapanmu jika di sekitar sekolah atau rumahmu masih banyak warga yang membakar sampah plastik dan memakai kendaraan bermotor untuk jarak dekat?</p>
                 <textarea id="lkpd-ind4" rows="3" oninput="autoSaveStudentData()" placeholder="Tuliskan tanggapan dan alasanmu..."
                   class="w-full p-3.5 rounded-xl bg-white border-2 border-slate-200 focus:border-eco-500 focus:outline-none text-sm"></textarea>
               </div>
 
               <!-- Indikator 5 -->
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <label class="block font-display font-extrabold text-sm text-slate-800 mb-1">
-                  5. [Menyampaikan Kesimpulan & Solusi] Rencana Aksi Siswa SMP
+                <label class="block font-display font-bold text-sm text-slate-800 mb-1">
+                  5. Kesimpulan & Rancangan Solusi Pelajar SMP
                 </label>
-                <p class="text-xs text-slate-500 mb-2.5">Simpulkan keterkaitan antara emisi gas (CO₂ & SO₂) dengan kerusakan lingkungan, lalu rumuskan 2 solusi nyata yang bisa dilakukan pelajar SMP!</p>
+                <p class="text-xs text-slate-500 mb-2.5">Simpulkan keterkaitan antara emisi gas (CO₂ & SO₂) dengan kerusakan lingkungan, lalu rumuskan 2 solusi nyata yang bisa dilakukan siswa SMP!</p>
                 <textarea id="lkpd-ind5" rows="3" oninput="autoSaveStudentData()" placeholder="Tulis kesimpulan dan solusi kreatifmu..."
                   class="w-full p-3.5 rounded-xl bg-white border-2 border-slate-200 focus:border-eco-500 focus:outline-none text-sm"></textarea>
               </div>
 
-              <!-- Indikator 6: Unggah Bukti Karya / Foto Puzzle Fisik Edu-Kit -->
+              <!-- Indikator 6: Unggah Dokumentasi Karya Fisik Edu-Kit -->
               <div class="p-4 rounded-2xl bg-skytech-50/70 border border-skytech-200">
-                <label class="block font-display font-extrabold text-sm text-skytech-900 mb-1">
-                  6. [Menyajikan & Mengomunikasikan Karya] Unggah Foto Susunan Puzzle Edu-Kit / Catatan LKPD (Opsional)
+                <label class="block font-display font-bold text-sm text-skytech-900 mb-1">
+                  6. Unggah Foto Susunan Puzzle Fisik Edu-Kit / Catatan Diskusi (Opsional)
                 </label>
-                <p class="text-xs text-skytech-700 mb-3">Unggah foto hasil susunan puzzle fisik Edu-Kit Eco-Trace di mejamu atau dokumen ringkasanmu (format JPG/PNG/PDF).</p>
+                <p class="text-xs text-skytech-700 mb-3">Jika kamu juga menyusun Edu-Kit fisik di kelas, unggah foto hasil susunan atau catatan ringkasmu di sini (JPG/PNG/PDF).</p>
                 <div class="flex flex-wrap items-center gap-3">
                   <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-white border-2 border-skytech-300 hover:bg-skytech-100 text-skytech-800 text-xs font-extrabold flex items-center gap-2 transition">
-                    <i class="fa-solid fa-cloud-arrow-up"></i> Pilih Berkas / Foto
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Pilih Foto / Dokumen
                     <input type="file" id="lkpd-file-upload" accept="image/*,.pdf,.doc,.docx" onchange="handleStudentFileUpload(event)" class="hidden" />
                   </label>
                   <span id="lkpd-uploaded-filename" class="text-xs font-bold text-slate-600">Belum ada file diunggah</span>
@@ -875,8 +785,8 @@
               </div>
 
               <div class="flex justify-end pt-2">
-                <button type="submit" class="btn-3d bg-gradient-to-r from-eco-500 to-teal-500 hover:from-eco-600 hover:to-teal-600 text-white font-display font-black text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-eco-500/30 flex items-center gap-2">
-                  <i class="fa-solid fa-floppy-disk"></i> Simpan & Kirim Lembar Aktivitas
+                <button type="submit" class="btn-3d bg-gradient-to-r from-eco-500 to-teal-500 hover:from-eco-600 hover:to-teal-600 text-white font-display font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-eco-500/30 flex items-center gap-2">
+                  <i class="fa-solid fa-floppy-disk"></i> Simpan Jawaban Aktivitas Puzzle
                 </button>
               </div>
             </form>
@@ -889,10 +799,10 @@
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
               <div>
                 <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">TAHAP 4 • EVALUASI AKHIR</span>
-                <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800 mt-2">Posttest: Analisis Fenomena Alam</h2>
-                <p class="text-sm text-slate-500 mt-1">Jawablah 5 soal uraian singkat berikut berdasarkan fenomena alam nyata. Guru akan memeriksa dan memberikan skor penilaian.</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mt-2">Posttest: Analisis Fenomena Alam</h2>
+                <p class="text-sm text-slate-500 mt-1">Jawablah 5 soal uraian singkat berikut berdasarkan fenomena alam nyata dengan kalimatmu sendiri.</p>
               </div>
-              <div id="posttest-grade-badge" class="px-4 py-2 rounded-2xl bg-slate-100 text-slate-700 text-xs font-extrabold">
+              <div id="posttest-status-pill" class="px-4 py-2 rounded-2xl bg-slate-100 text-slate-700 text-xs font-extrabold">
                 Status: Belum Dikirim
               </div>
             </div>
@@ -901,95 +811,42 @@
               <div id="posttest-questions-container" class="space-y-5"></div>
 
               <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                <p class="text-xs text-slate-500"><i class="fa-solid fa-shield-halved text-eco-600 mr-1"></i> Jawabanmu otomatis tersimpan di perangkat sebelum dikirim.</p>
-                <button type="submit" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-display font-black text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-rose-500/30 flex items-center gap-2">
-                  <i class="fa-solid fa-paper-plane"></i> Kirim Jawaban Posttest ke Guru
+                <p class="text-xs text-slate-500"><i class="fa-solid fa-shield-halved text-eco-600 mr-1"></i> Draf jawabanmu tersimpan otomatis saat mengetik.</p>
+                <button type="submit" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-rose-500/30 flex items-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i> Kirim Jawaban Posttest
                 </button>
               </div>
             </form>
-
-            <!-- Feedback Guru jika sudah dinilai -->
-            <div id="posttest-teacher-feedback-box" class="hidden mt-6 p-5 rounded-2xl bg-eco-50 border-2 border-eco-300">
-              <h4 class="font-display font-extrabold text-base text-eco-900 mb-1">
-                <i class="fa-solid fa-comment-dots text-eco-600 mr-1.5"></i> Catatan & Penilaian dari Guru:
-              </h4>
-              <p id="posttest-teacher-feedback-text" class="text-sm text-eco-800"></p>
-            </div>
           </div>
         </section>
 
-        <!-- ==================== TAB 6: REFLEKSI & UNDUH LAPORAN ==================== -->
-        <section id="tab-refleksi" class="student-tab hidden space-y-6">
-          <!-- Lembar Refleksi -->
-          <div class="eco-card rounded-3xl p-6 sm:p-8">
-            <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold">TAHAP 5 • REFLEKSI DIRI</span>
-            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800 mt-2 mb-1">Refleksi Pembelajaran Eco-Trace</h2>
-            <p class="text-sm text-slate-500 mb-6">Bagaimana perasaanmu setelah belajar dan bermain puzzle hari ini?</p>
-
-            <form onsubmit="saveReflection(event)" class="space-y-5">
-              <div>
-                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-2">1. Pilih Mood Belajarmu Hari Ini:</label>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="mood-selector">
-                  <button type="button" onclick="selectMood('Sangat Seru & Paham 🤩')" class="mood-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
-                    <span class="text-2xl block mb-1">🤩</span>
-                    <span class="text-xs font-extrabold text-slate-700">Sangat Seru!</span>
-                  </button>
-                  <button type="button" onclick="selectMood('Senang & Tertarik 😊')" class="mood-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
-                    <span class="text-2xl block mb-1">😊</span>
-                    <span class="text-xs font-extrabold text-slate-700">Senang</span>
-                  </button>
-                  <button type="button" onclick="selectMood('Tertantang 🤔')" class="mood-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
-                    <span class="text-2xl block mb-1">🤔</span>
-                    <span class="text-xs font-extrabold text-slate-700">Tertantang</span>
-                  </button>
-                  <button type="button" onclick="selectMood('Semangat Aksi Hijau 🌱')" class="mood-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
-                    <span class="text-2xl block mb-1">🌱</span>
-                    <span class="text-xs font-extrabold text-slate-700">Siap Beraksi!</span>
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">2. Hal paling menarik apa yang kamu pelajari dari Puzzle Eco-Trace?</label>
-                <textarea id="refleksi-learned" rows="2" oninput="autoSaveStudentData()" placeholder="Contoh: Aku baru tahu kalau CO2 di laut bisa membuat air laut asam dan memutihkan terumbu karang..."
-                  class="w-full p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-teal-500 focus:outline-none text-sm"></textarea>
-              </div>
-
-              <div>
-                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">3. Janji Aksi Ramah Lingkungan yang akan kamu mulai besok:</label>
-                <textarea id="refleksi-commitment" rows="2" oninput="autoSaveStudentData()" placeholder="Contoh: Membawa botol minum isi ulang ke sekolah dan mematikan lampu kamar saat siang hari..."
-                  class="w-full p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-teal-500 focus:outline-none text-sm"></textarea>
-              </div>
-
-              <button type="submit" class="btn-3d bg-teal-600 hover:bg-teal-700 text-white font-display font-black text-sm px-6 py-3 rounded-2xl shadow-lg shadow-teal-600/30 flex items-center gap-2">
-                <i class="fa-solid fa-heart"></i> Simpan Refleksi Saya
-        <!-- ==================== TAB 6: REFLEKSI PEMBELAJARAN (TANPA RAPOR SISWA) ==================== -->
+        <!-- ==================== TAB 6: REFLEKSI PEMBELAJARAN (MURNI REFLEKSI) ==================== -->
         <section id="tab-refleksi" class="student-tab hidden space-y-6">
           <div class="eco-card rounded-3xl p-6 sm:p-8 border-2 border-teal-200">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
               <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold">TAHAP 5 • REFLEKSI PEMBELAJARAN</span>
               <span id="reflection-status-pill" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-extrabold">Belum Dikirim</span>
             </div>
-            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800 mt-1 mb-1">Refleksi Petualangan Eco-Trace</h2>
-            <p class="text-sm text-slate-500 mb-6">Selamat sudah sampai di tahap akhir! Yuk bagikan perasaan dan pelajaran berharga yang kamu dapatkan hari ini.</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mt-1 mb-1">Refleksi Petualangan Eco-Trace</h2>
+            <p class="text-sm text-slate-500 mb-6">Selamat sudah sampai di tahap akhir! Yuk ceritakan pengalaman belajar dan komitmen hijau yang akan kamu lakukan.</p>
 
             <form onsubmit="saveReflection(event)" class="space-y-5">
               <div>
-                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-2">1. Pilih Ekspresi / Mood Belajarmu Hari Ini:</label>
+                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-2">1. Pilih Ekspresi Perasaan Belajarmu Hari Ini:</label>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="mood-selector">
-                  <button type="button" onclick="selectMood('Sangat Seru & Paham 🤩')" class="mood-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
+                  <button type="button" onclick="selectMood('Sangat Seru & Paham')" class="mood-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
                     <span class="text-3xl block mb-1">🤩</span>
                     <span class="text-xs font-extrabold text-slate-700">Sangat Seru!</span>
                   </button>
-                  <button type="button" onclick="selectMood('Senang & Tertarik 😊')" class="mood-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
+                  <button type="button" onclick="selectMood('Senang & Tertarik')" class="mood-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
                     <span class="text-3xl block mb-1">😊</span>
                     <span class="text-xs font-extrabold text-slate-700">Senang</span>
                   </button>
-                  <button type="button" onclick="selectMood('Tertantang 🤔')" class="mood-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
+                  <button type="button" onclick="selectMood('Tertantang')" class="mood-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
                     <span class="text-3xl block mb-1">🤔</span>
                     <span class="text-xs font-extrabold text-slate-700">Tertantang</span>
                   </button>
-                  <button type="button" onclick="selectMood('Siap Aksi Hijau 🌱')" class="mood-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
+                  <button type="button" onclick="selectMood('Siap Aksi Hijau')" class="mood-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-eco-400 text-center transition">
                     <span class="text-3xl block mb-1">🌱</span>
                     <span class="text-xs font-extrabold text-slate-700">Siap Beraksi!</span>
                   </button>
@@ -997,70 +854,69 @@
               </div>
 
               <div>
-                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">2. Bagian mana yang paling seru menurutmu (Materi, Puzzle Edu-Kit, atau Diskusi)?</label>
+                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">2. Bagian mana yang paling kamu sukai (Materi, Puzzle Edu-Kit, atau Analisis Fenomena)?</label>
                 <textarea id="refleksi-favorite" rows="2" oninput="autoSaveStudentData()" placeholder="Ceritakan bagian favoritmu..."
                   class="w-full p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-teal-500 focus:outline-none text-sm"></textarea>
               </div>
 
               <div>
                 <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">3. Pengetahuan baru apa yang kamu temukan dari menyusun Puzzle Eco-Trace?</label>
-                <textarea id="refleksi-learned" rows="3" oninput="autoSaveStudentData()" placeholder="Contoh: Aku jadi paham bagaimana gas CO2 membuat laut asam dan terumbu karang memutih..."
+                <textarea id="refleksi-learned" rows="3" oninput="autoSaveStudentData()" placeholder="Contoh: Aku jadi tahu bahwa gas CO2 di laut membuat air laut asam dan memutihkan terumbu karang..."
                   class="w-full p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-teal-500 focus:outline-none text-sm"></textarea>
               </div>
 
               <div>
-                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">4. Janji Aksi Ramah Lingkungan yang akan kamu lakukan mulai hari ini:</label>
-                <textarea id="refleksi-commitment" rows="3" oninput="autoSaveStudentData()" placeholder="Contoh: Membawa botol minum isi ulang ke sekolah dan mematikan lampu saat siang hari..."
+                <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">4. Janji Aksi Ramah Lingkungan yang akan kamu mulai hari ini:</label>
+                <textarea id="refleksi-commitment" rows="3" oninput="autoSaveStudentData()" placeholder="Contoh: Membawa botol minum isi ulang ke sekolah dan mematikan lampu saat tidak digunakan..."
                   class="w-full p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-teal-500 focus:outline-none text-sm"></textarea>
               </div>
 
               <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
-                <p class="text-xs text-slate-500"><i class="fa-solid fa-lock text-eco-600 mr-1"></i> Hasil belajar & refleksimu tersimpan aman dan hanya dapat direkap oleh Guru.</p>
-                <button type="submit" class="btn-3d bg-gradient-to-r from-teal-500 to-eco-600 hover:from-teal-600 hover:to-eco-700 text-white font-display font-black text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-teal-600/30 flex items-center gap-2">
+                <p class="text-xs text-slate-500"><i class="fa-solid fa-lock text-eco-600 mr-1"></i> Seluruh hasil belajarmu tersimpan aman untuk direkap oleh Bapak/Ibu Guru.</p>
+                <button type="submit" class="btn-3d bg-gradient-to-r from-teal-500 to-eco-600 hover:from-teal-600 hover:to-eco-700 text-white font-display font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-teal-600/30 flex items-center gap-2">
                   <i class="fa-solid fa-paper-plane"></i> Kirim Refleksi & Selesaikan Belajar
                 </button>
               </div>
             </form>
 
-            <!-- Kartu Apresiasi Selesai Belajar (Tanpa Rapor/Nilai) -->
+            <!-- Kartu Apresiasi Akhir -->
             <div id="reflection-done-card" class="hidden mt-6 p-6 rounded-3xl bg-gradient-to-r from-eco-50 via-teal-50 to-skytech-50 border-2 border-eco-300 text-center space-y-2">
               <div class="w-14 h-14 mx-auto rounded-2xl bg-eco-500 text-white flex items-center justify-center text-2xl shadow-md animate-bounce-soft">
                 <i class="fa-solid fa-earth-asia"></i>
               </div>
-              <h3 class="font-display font-black text-xl text-eco-900">Terima Kasih, Sobat Bumi! 🌍✨</h3>
+              <h3 class="font-display font-bold text-xl text-eco-900">Terima Kasih, Detektif Bumi! 🌍✨</h3>
               <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
-                Seluruh aktivitas belajar, susunan puzzle, jawaban posttest, dan refleksimu sudah tercatat rapi untuk Bapak/Ibu Guru. Terus jaga Bumi kita ya!
+                Seluruh aktivitas belajar, susunan puzzle, jawaban posttest, dan refleksimu sudah tersimpan rapi. Terus jaga lingkungan sekitar kita ya!
               </p>
             </div>
           </div>
         </section>
-
       </div>
     </main>
 
     <!-- Mobile Bottom Navigation -->
     <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-eco-100 px-2 py-1.5 flex justify-around items-center shadow-lg">
-      <button onclick="switchStudentTab('dashboard')" data-tab="dashboard" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
+      <button type="button" onclick="switchStudentTab('dashboard')" data-tab="dashboard" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
         <i class="fa-solid fa-compass text-base"></i>
         <span class="text-[10px] font-bold mt-0.5">Misi</span>
       </button>
-      <button onclick="switchStudentTab('pretest')" data-tab="pretest" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
+      <button type="button" onclick="switchStudentTab('pretest')" data-tab="pretest" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
         <i class="fa-solid fa-clipboard-question text-base"></i>
         <span class="text-[10px] font-bold mt-0.5">Pretest</span>
       </button>
-      <button onclick="switchStudentTab('materi')" data-tab="materi" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
+      <button type="button" onclick="switchStudentTab('materi')" data-tab="materi" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
         <i class="fa-solid fa-book-open-reader text-base"></i>
         <span class="text-[10px] font-bold mt-0.5">Materi</span>
       </button>
-      <button onclick="switchStudentTab('puzzle')" data-tab="puzzle" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
+      <button type="button" onclick="switchStudentTab('puzzle')" data-tab="puzzle" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
         <i class="fa-solid fa-puzzle-piece text-base"></i>
         <span class="text-[10px] font-bold mt-0.5">Puzzle</span>
       </button>
-      <button onclick="switchStudentTab('posttest')" data-tab="posttest" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
+      <button type="button" onclick="switchStudentTab('posttest')" data-tab="posttest" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
         <i class="fa-solid fa-pen-nib text-base"></i>
         <span class="text-[10px] font-bold mt-0.5">Posttest</span>
       </button>
-      <button onclick="switchStudentTab('refleksi')" data-tab="refleksi" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
+      <button type="button" onclick="switchStudentTab('refleksi')" data-tab="refleksi" class="mobile-nav-item flex flex-col items-center p-1.5 rounded-xl text-slate-500">
         <i class="fa-solid fa-heart-circle-check text-base"></i>
         <span class="text-[10px] font-bold mt-0.5">Refleksi</span>
       </button>
@@ -1071,11 +927,11 @@
     // =========================================================================
     // 1. KONFIGURASI PENYIMPANAN & INTEGRASI SPREADSHEET EKSTERNAL (DI LUAR LMS)
     // =========================================================================
-    // Guru dapat menempelkan URL Google Apps Script Web App di bawah ini agar
-    // seluruh jawaban siswa langsung masuk ke Google Spreadsheet di luar LMS.
+    // Tempelkan URL Web App Google Apps Script di sini agar seluruh data siswa
+    // terkirim otomatis ke Google Spreadsheet di luar LMS.
     const EXTERNAL_SPREADSHEET_WEBHOOK_URL = "";
-    const STORAGE_KEY_STUDENTS = "ecotrace_lms_students_v3";
-    const STORAGE_KEY_ACTIVE_ID = "ecotrace_lms_active_student_v3";
+    const STORAGE_KEY_STUDENTS = "ecotrace_lms_students_final_v1";
+    const STORAGE_KEY_ACTIVE_ID = "ecotrace_lms_active_student_final_v1";
 
     let activeStudentId = null;
     let activeStudentData = null;
@@ -1088,10 +944,9 @@
     let puzzleSeconds = 0;
     let puzzleTimerInterval = null;
     let puzzleSolvedState = false;
-    let customUploadedPuzzleImages = {};
 
     // =========================================================================
-    // 2. BANK DATA SOAL PRETEST, MATERI (4 BAB), PUZZLE (4 SERI), & POSTTEST
+    // 2. DATA PRETEST, MATERI (4 BAB), PUZZLE (4 GAMBAR ASLI), & POSTTEST
     // =========================================================================
     const PRETEST_BANK = [
       {
@@ -1324,11 +1179,8 @@
       }
     ];
 
-    // 4 Seri Gambar Puzzle Asli Pengguna:
-    // Seri 1: 1.jpg (Penyebab Pemanasan Global - Emisi CO2)
-    // Seri 2: 3 (2).jpg (Penyebab Hujan Asam - Emisi SO2)
-    // Seri 3: 2 (2).jpg (Dampak CO2 di Laut: Pengasaman Laut)
-    // Seri 4: 4.jpg (Dampak Hujan Asam dan Pengasaman Perairan)
+    // 4 Seri Gambar Puzzle Sesuai Nama File di Repository GitHub Pages Pengguna:
+    // 1.jpg, 3 (2).jpg, 2 (2).jpg, 4.jpg
     const PUZZLE_SERIES = [
       {
         id: "pz1",
@@ -1409,7 +1261,7 @@
     ];
 
     // =========================================================================
-    // 3. SISTEM ISOLASI SISWA & PENYIMPANAN OTOMATIS (TANPA SKOR/NILAI)
+    // 3. SISTEM ISOLASI DATA SISWA & SINKRONISASI SPREADSHEET EKSTERNAL
     // =========================================================================
     function normalizeClassName(rawClass) {
       return (rawClass || "").trim().replace(/\s+/g, " ").toUpperCase();
@@ -1456,8 +1308,7 @@
             ind3: "",
             ind4: "",
             ind5: "",
-            uploadedFileName: "",
-            uploadedFilePreview: ""
+            uploadedFileName: ""
           },
           savedAt: null
         },
@@ -1477,44 +1328,20 @@
       };
     }
 
-    // Sinkronisasi diam-diam ke Google Spreadsheet eksternal (di luar LMS) jika URL diatur
     function syncToExternalSpreadsheet(eventType) {
       if (!EXTERNAL_SPREADSHEET_WEBHOOK_URL || !activeStudentData) return;
       try {
-        const payload = {
-          eventType,
-          timestamp: new Date().toISOString(),
-          identitas: {
-            nama: activeStudentData.nama,
-            kelas: activeStudentData.kelas,
-            absen: activeStudentData.absen,
-            sekolah: activeStudentData.sekolah
-          },
-          pretest: activeStudentData.pretest,
-          materi: activeStudentData.materi,
-          puzzle: {
-            solvedSeries: activeStudentData.puzzle.solvedSeries,
-            lkpd: {
-              ind1: activeStudentData.puzzle.lkpd.ind1,
-              ind2: activeStudentData.puzzle.lkpd.ind2,
-              ind3: activeStudentData.puzzle.lkpd.ind3,
-              ind4: activeStudentData.puzzle.lkpd.ind4,
-              ind5: activeStudentData.puzzle.lkpd.ind5,
-              uploadedFileName: activeStudentData.puzzle.lkpd.uploadedFileName
-            }
-          },
-          posttest: activeStudentData.posttest,
-          reflection: activeStudentData.reflection
-        };
         fetch(EXTERNAL_SPREADSHEET_WEBHOOK_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            eventType,
+            timestamp: new Date().toISOString(),
+            student: activeStudentData
+          })
         }).catch(() => {});
-      } catch (e) {
-        // Silent background sync
-      }
+      } catch (e) {}
     }
 
     function persistActiveStudent(eventType = "autosave") {
@@ -1530,7 +1357,7 @@
         statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...`;
         setTimeout(() => {
           statusEl.innerHTML = `<i class="fa-solid fa-cloud-check"></i> Tersimpan otomatis (${new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })})`;
-        }, 350);
+        }, 300);
       }
 
       if (eventType !== "autosave") {
@@ -1566,7 +1393,7 @@
         activeStudentData = record;
         all[activeStudentId] = activeStudentData;
         saveAllStudents(all);
-        showToast(`Halo ${record.nama}! Kartu Detektif Bumi siap digunakan.`, "success");
+        showToast(`Halo ${record.nama}! Selamat belajar di ECO-TRACE.`, "success");
       }
 
       localStorage.setItem(STORAGE_KEY_ACTIVE_ID, activeStudentId);
@@ -1589,7 +1416,6 @@
       document.getElementById("view-student-lms").classList.remove("hidden");
       document.getElementById("view-student-lms").classList.add("flex");
 
-      // Isi informasi profil siswa (tanpa skor/nilai apa pun)
       document.getElementById("sidebar-avatar").textContent = activeStudentData.nama.charAt(0).toUpperCase();
       document.getElementById("sidebar-student-name").textContent = activeStudentData.nama;
       document.getElementById("sidebar-student-meta").textContent = `Kelas ${activeStudentData.kelas} • Absen ${activeStudentData.absen}`;
@@ -1612,8 +1438,8 @@
 
     function logoutStudent() {
       showConfirmModal(
-        "Ganti Identitas Siswa?",
-        "Tenang saja, seluruh jawaban dan progres belajarmu sudah tersimpan aman.",
+        "Ganti Akun Siswa?",
+        "Seluruh jawaban dan susunan puzzle kamu sudah tersimpan aman. Ingin kembali ke halaman awal?",
         "Ya, Kembali ke Awal",
         () => {
           if (puzzleTimerInterval) clearInterval(puzzleTimerInterval);
@@ -1656,7 +1482,7 @@
     }
 
     // =========================================================================
-    // 5. PRETEST (5 SOAL PILIHAN GANDA — TANPA ANGKA NILAI/SKOR)
+    // 5. PRETEST (5 SOAL PILIHAN GANDA)
     // =========================================================================
     function shufflePretestQuestions() {
       pretestOrder = [...PRETEST_BANK].sort(() => Math.random() - 0.5);
@@ -1674,7 +1500,7 @@
         return `
           <div class="p-5 rounded-2xl bg-slate-50/90 border border-slate-200">
             <div class="flex items-start gap-3 mb-3">
-              <span class="w-7 h-7 rounded-xl bg-amber-500 text-white font-display font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+              <span class="w-7 h-7 rounded-xl bg-amber-500 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
               <p class="font-bold text-sm sm:text-base text-slate-800 leading-relaxed">${q.question}</p>
             </div>
             <div class="space-y-2 pl-0 sm:pl-10">
@@ -1707,11 +1533,8 @@
       }).join("");
 
       const banner = document.getElementById("pretest-result-banner");
-      if (isSubmitted) {
-        banner.classList.remove("hidden");
-      } else {
-        banner.classList.add("hidden");
-      }
+      if (isSubmitted) banner.classList.remove("hidden");
+      else banner.classList.add("hidden");
     }
 
     function selectPretestOption(qId, optIdx) {
@@ -1730,7 +1553,7 @@
       persistActiveStudent("pretest_submitted");
       renderPretestQuestions();
       updateProgressUI();
-      showToast("Jawaban Pretest berhasil disimpan! Silakan lanjut ke Materi Pembelajaran.", "success");
+      showToast("Jawaban Pretest berhasil disimpan! Yuk lanjut ke Materi Pembelajaran.", "success");
     }
 
     function resetPretest() {
@@ -1744,7 +1567,7 @@
     }
 
     // =========================================================================
-    // 6. MATERI PEMBELAJARAN INTERAKTIF (4 SUBBAB — TANPA SKOR ANGKA)
+    // 6. MATERI PEMBELAJARAN INTERAKTIF (4 SUBBAB)
     // =========================================================================
     function renderMateriTabs() {
       const container = document.getElementById("materi-selector-tabs");
@@ -1752,12 +1575,12 @@
         const isDone = !!activeStudentData.materi.completed[m.id];
         const isActive = idx === currentMateriIndex;
         return `
-          <button onclick="renderMateriContent(${idx})" class="p-3 rounded-2xl border-2 text-left transition flex items-center justify-between ${
+          <button type="button" onclick="renderMateriContent(${idx})" class="p-3 rounded-2xl border-2 text-left transition flex items-center justify-between ${
             isActive
               ? "bg-skytech-600 text-white border-skytech-600 shadow-md"
               : "bg-white text-slate-700 border-slate-200 hover:border-skytech-400"
           }">
-            <span class="font-display font-extrabold text-xs sm:text-sm truncate">${m.shortTitle}</span>
+            <span class="font-display font-bold text-xs sm:text-sm truncate">${m.shortTitle}</span>
             ${isDone ? `<i class="fa-solid fa-circle-check ${isActive ? "text-sun-300" : "text-eco-500"}"></i>` : `<span class="w-2 h-2 rounded-full bg-slate-300"></span>`}
           </button>
         `;
@@ -1777,18 +1600,16 @@
         <div class="space-y-6">
           <div class="border-b border-slate-100 pb-4">
             <span class="px-3 py-1 rounded-full bg-skytech-100 text-skytech-800 text-xs font-extrabold">SUBBAB ${index + 1} DARI 4</span>
-            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800 mt-2">${m.title}</h2>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mt-2">${m.title}</h2>
             <p class="text-sm text-slate-500 mt-1">${m.subtitle}</p>
           </div>
 
-          <!-- Ilustrasi Visual -->
           <div class="max-w-xl mx-auto">
             ${m.svgIllustration}
           </div>
 
-          <!-- Ringkasan Materi -->
           <div class="space-y-2.5">
-            <h3 class="font-display font-extrabold text-base text-slate-800 flex items-center gap-2">
+            <h3 class="font-display font-bold text-base text-slate-800 flex items-center gap-2">
               <i class="fa-solid fa-book-open text-eco-600"></i> Poin Penting Materi
             </h3>
             <ul class="space-y-2">
@@ -1801,17 +1622,15 @@
             </ul>
           </div>
 
-          <!-- Fenomena Kehidupan Sehari-hari -->
           <div class="p-4 sm:p-5 rounded-2xl bg-amber-50 border border-amber-200">
-            <h4 class="font-display font-extrabold text-sm text-amber-900 mb-1 flex items-center gap-2">
+            <h4 class="font-display font-bold text-sm text-amber-900 mb-1 flex items-center gap-2">
               <i class="fa-solid fa-sun text-amber-500"></i> Fenomena dalam Kehidupan Sehari-hari
             </h4>
             <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">${m.phenomenon}</p>
           </div>
 
-          <!-- Pertanyaan Pemantik -->
           <div class="p-4 sm:p-5 rounded-2xl bg-skytech-50 border border-skytech-200">
-            <h4 class="font-display font-extrabold text-sm text-skytech-900 mb-1.5 flex items-center gap-2">
+            <h4 class="font-display font-bold text-sm text-skytech-900 mb-1.5 flex items-center gap-2">
               <i class="fa-solid fa-comments text-skytech-600"></i> Pertanyaan Pemantik (Tuliskan Pendapatmu)
             </h4>
             <p class="text-xs sm:text-sm text-skytech-950 mb-3">${m.triggerQuestion}</p>
@@ -1819,9 +1638,8 @@
               class="w-full p-3 rounded-xl bg-white border-2 border-skytech-200 focus:border-skytech-500 focus:outline-none text-xs sm:text-sm">${savedTrigger}</textarea>
           </div>
 
-          <!-- Kuis Pemahaman Singkat (Umpan balik kualitatif tanpa angka nilai) -->
           <div class="p-4 sm:p-5 rounded-2xl bg-eco-50/80 border border-eco-200">
-            <h4 class="font-display font-extrabold text-sm text-eco-900 mb-2 flex items-center gap-2">
+            <h4 class="font-display font-bold text-sm text-eco-900 mb-2 flex items-center gap-2">
               <i class="fa-solid fa-circle-question text-eco-600"></i> Cek Pemahaman Singkat
             </h4>
             <p class="text-xs sm:text-sm font-bold text-slate-800 mb-3">${m.quiz.question}</p>
@@ -1850,7 +1668,6 @@
             ` : ""}
           </div>
 
-          <!-- Tombol Navigasi Bab -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
             <button type="button" onclick="renderMateriContent(${Math.max(0, index - 1)})" ${index === 0 ? "disabled" : ""}
               class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 text-xs font-extrabold transition">
@@ -1858,7 +1675,7 @@
             </button>
 
             <button type="button" onclick="markMateriComplete('${m.id}', ${index})"
-              class="btn-3d px-5 py-3 rounded-2xl ${isCompleted ? "bg-eco-600" : "bg-skytech-600 hover:bg-skytech-700"} text-white font-display font-black text-xs sm:text-sm flex items-center gap-2">
+              class="btn-3d px-5 py-3 rounded-2xl ${isCompleted ? "bg-eco-600" : "bg-skytech-600 hover:bg-skytech-700"} text-white font-display font-bold text-xs sm:text-sm flex items-center gap-2">
               <i class="fa-solid fa-check-circle"></i>
               <span>${isCompleted ? "Bab Ini Sudah Dipelajari" : "Tandai Selesai & Lanjut"}</span>
             </button>
@@ -1882,7 +1699,7 @@
       activeStudentData.materi.completed[materiId] = true;
       persistActiveStudent("materi_completed");
       updateProgressUI();
-      showToast(`Hebat! ${MATERI_DATA[index].shortTitle} telah selesai dipelajari.`, "success");
+      showToast(`Hebat! ${MATERI_DATA[index].shortTitle} selesai dipelajari.`, "success");
       if (index < MATERI_DATA.length - 1) {
         renderMateriContent(index + 1);
       } else {
@@ -1892,13 +1709,8 @@
     }
 
     // =========================================================================
-    // 7. EDU-KIT PUZZLE DIGITAL DRAG-AND-DROP (4 GAMBAR ASLI PENGGUNA)
+    // 7. EDU-KIT PUZZLE DIGITAL DRAG-AND-DROP (CSS SLICING — LANGSUNG MUNCUL!)
     // =========================================================================
-    function getActivePuzzleImageSrc(seriesIndex) {
-      const s = PUZZLE_SERIES[seriesIndex];
-      return customUploadedPuzzleImages[s.id] || s.imageFile;
-    }
-
     function renderPuzzleSeriesSelector() {
       const container = document.getElementById("puzzle-theme-cards");
       container.innerHTML = PUZZLE_SERIES.map((s, idx) => {
@@ -1915,7 +1727,7 @@
               <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${isCurrent ? "bg-white/20 text-white" : "bg-purple-100 text-purple-800"}">${s.badge}</span>
               ${isSolved ? `<span class="text-xs font-extrabold ${isCurrent ? "text-sun-300" : "text-eco-600"}"><i class="fa-solid fa-circle-check"></i> Tersusun</span>` : ""}
             </div>
-            <p class="font-display font-extrabold text-xs sm:text-sm leading-snug">${s.title}</p>
+            <p class="font-display font-bold text-xs sm:text-sm leading-snug">${s.title}</p>
           </button>
         `;
       }).join("");
@@ -1931,25 +1743,12 @@
       const partsContainer = document.getElementById("puzzle-parts-list");
       partsContainer.innerHTML = s.parts.map((part, pIdx) => `
         <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-          <p class="font-display font-extrabold text-xs text-eco-800 mb-0.5">${pIdx + 1}. ${part.label}</p>
+          <p class="font-display font-bold text-xs text-eco-800 mb-0.5">${pIdx + 1}. ${part.label}</p>
           <p class="text-xs text-slate-600 leading-relaxed">${part.desc}</p>
         </div>
       `).join("");
 
       initPuzzleGame();
-    }
-
-    function handleCustomSinglePuzzleImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        const s = PUZZLE_SERIES[currentPuzzleIndex];
-        customUploadedPuzzleImages[s.id] = ev.target.result;
-        initPuzzleGame();
-        showToast(`Gambar lokal "${file.name}" dimuat ke papan puzzle!`, "success");
-      };
-      reader.readAsDataURL(file);
     }
 
     function initPuzzleGame() {
@@ -1963,20 +1762,22 @@
       document.getElementById("puzzle-timer").textContent = "00:00";
       const statusBadge = document.getElementById("puzzle-status-badge");
       statusBadge.textContent = "Menyusun...";
-      statusBadge.className = "font-display font-black text-xs text-amber-600";
+      statusBadge.className = "font-display font-bold text-xs text-amber-600";
 
       const gridSize = parseInt(document.getElementById("puzzle-grid-size").value, 10) || 3;
       const totalTiles = gridSize * gridSize;
-      const imgSrc = getActivePuzzleImageSrc(currentPuzzleIndex);
-      document.getElementById("puzzle-hint-img").src = imgSrc;
+      const s = PUZZLE_SERIES[currentPuzzleIndex];
+      const encodedUrl = encodeURI(s.imageFile);
 
-      // Buat array urutan acak yang tidak langsung tersusun
+      document.getElementById("puzzle-hint-img").src = encodedUrl;
+
+      // Acak urutan potongan sehingga belum tersusun saat dimulai
       puzzleTilesOrder = Array.from({ length: totalTiles }, (_, i) => i);
       do {
         puzzleTilesOrder.sort(() => Math.random() - 0.5);
       } while (puzzleTilesOrder.every((val, idx) => val === idx));
 
-      sliceImageAndRenderBoard(imgSrc, gridSize);
+      renderPuzzleTilesDOM(encodedUrl, gridSize);
 
       puzzleTimerInterval = setInterval(() => {
         if (!puzzleSolvedState) {
@@ -1988,62 +1789,19 @@
       }, 1000);
     }
 
-    function sliceImageAndRenderBoard(imgSrc, gridSize) {
+    function renderPuzzleTilesDOM(encodedUrl, gridSize) {
       const board = document.getElementById("puzzle-board");
       board.style.gridTemplateColumns = `repeat(${gridSize}, minmax(0, 1fr))`;
-      board.innerHTML = `<div class="col-span-full flex items-center justify-center text-xs font-bold text-slate-500">Memuat kepingan puzzle...</div>`;
 
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = function () {
-        const tileDataUrls = [];
-        const size = Math.min(img.width, img.height);
-        const offsetX = (img.width - size) / 2;
-        const offsetY = (img.height - size) / 2;
-        const pieceSize = size / gridSize;
+      const bgSizePercent = gridSize * 100;
 
-        for (let row = 0; row < gridSize; row++) {
-          for (let col = 0; col < gridSize; col++) {
-            const canvas = document.createElement("canvas");
-            canvas.width = 240;
-            canvas.height = 240;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(
-              img,
-              offsetX + col * pieceSize,
-              offsetY + row * pieceSize,
-              pieceSize,
-              pieceSize,
-              0,
-              0,
-              240,
-              240
-            );
-            tileDataUrls.push(canvas.toDataURL("image/jpeg", 0.92));
-          }
-        }
-        renderPuzzleTilesDOM(tileDataUrls);
-      };
-
-      img.onerror = function () {
-        // Fallback jika file gambar belum berada di folder yang sama dengan file HTML
-        const s = PUZZLE_SERIES[currentPuzzleIndex];
-        board.innerHTML = `
-          <div class="col-span-full flex flex-col items-center justify-center text-center p-4 bg-white rounded-xl">
-            <i class="fa-solid fa-image text-3xl text-purple-400 mb-2"></i>
-            <p class="text-xs font-extrabold text-slate-700 mb-1">Gambar "${s.imageFile}" belum terbaca otomatis</p>
-            <p class="text-[11px] text-slate-500 mb-3">Pastikan file <strong>${s.imageFile}</strong> berada satu folder dengan file HTML ini, atau klik tombol <strong>"Muat File Gambar Lokal"</strong> di bawah.</p>
-          </div>
-        `;
-      };
-
-      img.src = imgSrc;
-    }
-
-    function renderPuzzleTilesDOM(tileDataUrls) {
-      const board = document.getElementById("puzzle-board");
       board.innerHTML = puzzleTilesOrder.map((originalPieceIdx, currentPos) => {
+        const origRow = Math.floor(originalPieceIdx / gridSize);
+        const origCol = originalPieceIdx % gridSize;
+        const posX = gridSize > 1 ? (origCol / (gridSize - 1)) * 100 : 0;
+        const posY = gridSize > 1 ? (origRow / (gridSize - 1)) * 100 : 0;
         const isCorrectSpot = originalPieceIdx === currentPos;
+
         return `
           <div draggable="true"
             data-pos="${currentPos}"
@@ -2052,6 +1810,7 @@
             ondragleave="onTileDragLeave(event)"
             ondrop="onTileDrop(event, ${currentPos})"
             onclick="onTileClick(${currentPos})"
+            style="background-image: url('${encodedUrl}'); background-size: ${bgSizePercent}% ${bgSizePercent}%; background-position: ${posX}% ${posY}%;"
             class="puzzle-tile relative rounded-xl overflow-hidden border-2 ${
               puzzleSolvedState
                 ? "border-eco-400"
@@ -2060,12 +1819,10 @@
                 : isCorrectSpot
                 ? "border-emerald-300"
                 : "border-white"
-            } shadow-sm bg-white">
-            <img src="${tileDataUrls[originalPieceIdx]}" alt="Keping ${originalPieceIdx + 1}" class="w-full h-full object-cover pointer-events-none" />
+            } shadow-sm bg-slate-200">
           </div>
         `;
       }).join("");
-      board._cachedTiles = tileDataUrls;
     }
 
     function onTileDragStart(e, pos) {
@@ -2093,14 +1850,15 @@
 
     function onTileClick(pos) {
       if (puzzleSolvedState) return;
+      const gridSize = parseInt(document.getElementById("puzzle-grid-size").value, 10) || 3;
+      const encodedUrl = encodeURI(PUZZLE_SERIES[currentPuzzleIndex].imageFile);
+
       if (selectedTilePos === null) {
         selectedTilePos = pos;
-        const board = document.getElementById("puzzle-board");
-        if (board._cachedTiles) renderPuzzleTilesDOM(board._cachedTiles);
+        renderPuzzleTilesDOM(encodedUrl, gridSize);
       } else if (selectedTilePos === pos) {
         selectedTilePos = null;
-        const board = document.getElementById("puzzle-board");
-        if (board._cachedTiles) renderPuzzleTilesDOM(board._cachedTiles);
+        renderPuzzleTilesDOM(encodedUrl, gridSize);
       } else {
         const first = selectedTilePos;
         selectedTilePos = null;
@@ -2116,13 +1874,16 @@
       puzzleMoves++;
       document.getElementById("puzzle-moves").textContent = String(puzzleMoves);
 
+      const gridSize = parseInt(document.getElementById("puzzle-grid-size").value, 10) || 3;
+      const encodedUrl = encodeURI(PUZZLE_SERIES[currentPuzzleIndex].imageFile);
       const isSolved = puzzleTilesOrder.every((val, idx) => val === idx);
+
       if (isSolved) {
         puzzleSolvedState = true;
         clearInterval(puzzleTimerInterval);
         const statusBadge = document.getElementById("puzzle-status-badge");
         statusBadge.textContent = "Tersusun! 🎉";
-        statusBadge.className = "font-display font-black text-xs text-eco-600";
+        statusBadge.className = "font-display font-bold text-xs text-eco-600";
 
         const currentSeries = PUZZLE_SERIES[currentPuzzleIndex];
         activeStudentData.puzzle.solvedSeries[currentSeries.id] = {
@@ -2141,8 +1902,7 @@
         showToast(`Luar biasa! ${currentSeries.badge} berhasil tersusun dalam ${puzzleMoves} langkah!`, "success");
       }
 
-      const board = document.getElementById("puzzle-board");
-      if (board._cachedTiles) renderPuzzleTilesDOM(board._cachedTiles);
+      renderPuzzleTilesDOM(encodedUrl, gridSize);
     }
 
     function togglePuzzleHint(show) {
@@ -2196,11 +1956,11 @@
       activeStudentData.puzzle.savedAt = new Date().toISOString();
       persistActiveStudent("lkpd_saved");
       updateProgressUI();
-      showToast("Lembar Aktivitas Eksplorasi Puzzle berhasil disimpan!", "success");
+      showToast("Jawaban Aktivitas Puzzle berhasil disimpan!", "success");
     }
 
     // =========================================================================
-    // 8. POSTTEST (5 SOAL URAIAN SINGKAT — TANPA TAMPILAN SKOR/NILAI)
+    // 8. POSTTEST (5 SOAL URAIAN SINGKAT)
     // =========================================================================
     function renderPosttestForm() {
       const container = document.getElementById("posttest-questions-container");
@@ -2240,11 +2000,11 @@
       persistActiveStudent("posttest_submitted");
       renderPosttestForm();
       updateProgressUI();
-      showToast("Jawaban Posttest berhasil dikirim! Yuk lanjut ke tahap akhir: Refleksi.", "success");
+      showToast("Jawaban Posttest berhasil dikirim! Yuk lanjut ke tahap akhir: Refleksi Belajar.", "success");
     }
 
     // =========================================================================
-    // 9. REFLEKSI PEMBELAJARAN (MURNI REFLEKSI, TANPA RAPOR/NILAI)
+    // 9. REFLEKSI PEMBELAJARAN (TANPA RAPOR/NILAI)
     // =========================================================================
     function loadStudentReflectionForm() {
       const ref = activeStudentData.reflection || {};
@@ -2305,11 +2065,11 @@
       if (typeof confetti === "function") {
         confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
       }
-      showToast("Refleksi pembelajaran berhasil dikirim! Terima kasih Sobat Bumi 🌍", "success");
+      showToast("Refleksi pembelajaran berhasil dikirim! Terima kasih Detektif Bumi 🌍", "success");
     }
 
     // =========================================================================
-    // 10. PROGRES TAHAPAN & LENCANA PETUALANGAN (TANPA SKOR/NILAI)
+    // 10. PROGRES TAHAPAN & LENCANA PETUALANGAN
     // =========================================================================
     function updateProgressUI() {
       if (!activeStudentData) return;
@@ -2320,12 +2080,11 @@
       const postDone = activeStudentData.posttest.submitted ? 1 : 0;
       const refDone = activeStudentData.reflection.submitted ? 1 : 0;
 
-      // Hitung persentase penyelesaian tahapan belajar (bukan nilai akademik)
-      const totalSteps = 1 + 4 + 4 + 1 + 1; // 11 langkah aktivitas
+      const totalSteps = 1 + 4 + 4 + 1 + 1;
       const completedSteps = preDone + matDoneCount + pzDoneCount + postDone + refDone;
       const pct = Math.round((completedSteps / totalSteps) * 100);
 
-      document.getElementById("sidebar-progress-text").textContent = `${pct}% Selesai`;
+      document.getElementById("sidebar-progress-text").textContent = `${pct}%`;
       document.getElementById("sidebar-progress-bar").style.width = `${pct}%`;
       document.getElementById("mobile-progress").textContent = `${pct}%`;
 
@@ -2337,10 +2096,10 @@
       document.getElementById("badge-refleksi").textContent = refDone ? "Selesai ✓" : "Akhir";
 
       const badges = [
-        { icon: "fa-compass", title: "Penjelajah Awal", desc: "Menyelesaikan Pretest", unlocked: preDone === 1, color: "amber" },
-        { icon: "fa-book-open", title: "Ilmuwan Iklim", desc: "Menuntaskan 4 Bab Materi", unlocked: matDoneCount === 4, color: "skytech" },
-        { icon: "fa-puzzle-piece", title: "Master Edu-Kit", desc: "Menyusun Min. 1 Seri Puzzle", unlocked: pzDoneCount >= 1, color: "purple" },
-        { icon: "fa-earth-asia", title: "Duta Bumi Hijau", desc: "Mengirim Posttest & Refleksi", unlocked: postDone === 1 && refDone === 1, color: "eco" }
+        { icon: "fa-compass", title: "Penjelajah Awal", desc: "Menyelesaikan Pretest", unlocked: preDone === 1 },
+        { icon: "fa-book-open", title: "Ilmuwan Iklim", desc: "Menuntaskan 4 Bab Materi", unlocked: matDoneCount === 4 },
+        { icon: "fa-puzzle-piece", title: "Master Edu-Kit", desc: "Menyusun Min. 1 Seri Puzzle", unlocked: pzDoneCount >= 1 },
+        { icon: "fa-earth-asia", title: "Duta Bumi Hijau", desc: "Mengirim Posttest & Refleksi", unlocked: postDone === 1 && refDone === 1 }
       ];
 
       document.getElementById("badges-grid").innerHTML = badges.map(b => `
@@ -2350,7 +2109,7 @@
           <div class="w-10 h-10 mx-auto rounded-xl ${b.unlocked ? "bg-eco-500 text-white" : "bg-slate-200 text-slate-500"} flex items-center justify-center text-lg mb-2">
             <i class="fa-solid ${b.icon}"></i>
           </div>
-          <p class="font-display font-extrabold text-xs text-slate-800">${b.title}</p>
+          <p class="font-display font-bold text-xs text-slate-800">${b.title}</p>
           <p class="text-[11px] text-slate-500 mt-0.5">${b.desc}</p>
         </div>
       `).join("");
